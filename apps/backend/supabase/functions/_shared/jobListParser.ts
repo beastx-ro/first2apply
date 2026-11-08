@@ -10,6 +10,7 @@ import { parseCustomJobs } from './customJobsParser.ts';
 import { EdgeFunctionAuthorizedContext } from './edgeFunctions.ts';
 import { ILogger } from './logger.ts';
 import { parseDiceJobs } from './parsers/dice.ts';
+import { parseGlassDoorJobs } from './parsers/glassdoor.ts';
 import { parseHiringCafeJobs } from './parsers/hiringCafe.ts';
 import { parseLinkedInJobs } from './parsers/linkedin.ts';
 import { JobSiteParseResult, ParsedJob } from './parsers/parserTypes.ts';
@@ -420,92 +421,6 @@ export function parseWeWorkRemotelyJobs({ siteId, html }: { siteId: number; html
 
   return {
     jobs: uniqueJobs,
-    listFound: true,
-    elementsCount: jobElements.length,
-  };
-}
-
-/**
- * Method used to parse a glassdoor job page.
- */
-export function parseGlassDoorJobs({ siteId, html }: { siteId: number; html: string }): JobSiteParseResult {
-  const document = new DOMParser().parseFromString(html, 'text/html');
-  if (!document) throw new Error('Could not parse html');
-
-  // check if the list is empty first
-  const noResultsNode = document.querySelector('.ErrorPage_errorPageTitle__XtznY');
-  if (noResultsNode) {
-    return {
-      jobs: [],
-      listFound: true,
-      elementsCount: 0,
-    };
-  }
-
-  const jobsList = document.querySelector('.JobsList_jobsList__lqjTr');
-  // make sure we are not hitting the similar jobs section
-  if (jobsList && jobsList.parentElement?.parentElement?.getAttribute('data-test') === 'related-jobs-list') {
-    return {
-      jobs: [],
-      listFound: true,
-      elementsCount: 0,
-    };
-  }
-
-  if (!jobsList) {
-    return {
-      jobs: [],
-      listFound: false,
-      elementsCount: 0,
-    };
-  }
-
-  const jobElements = Array.from(jobsList.querySelectorAll(':scope > li')) as Element[];
-
-  const jobs = jobElements.map((el): ParsedJob | null => {
-    const externalId = el.getAttribute('data-jobid')?.trim();
-    if (!externalId) return null;
-
-    const externalUrl = el.querySelector(`#job-title-${externalId}`)?.getAttribute('href')?.trim();
-    if (!externalUrl) return null;
-
-    const title = el.querySelector(`#job-title-${externalId}`)?.textContent?.trim() || '';
-    if (!title) return null;
-
-    const companyName = el.querySelector('.jobCard .EmployerProfile_profileContainer__63w3R')?.textContent?.trim();
-    if (!companyName) return null;
-
-    const companyLogo = el
-      .querySelector('.jobCard .EmployerLogo_logoContainer__7hw16 > img')
-      ?.getAttribute('src')
-      ?.trim();
-
-    const location = el.querySelector(`#job-location-${externalId}`)?.textContent?.trim();
-
-    const salary = parseSalary({
-      salary: el
-        .querySelector(`#job-salary-${externalId}`)
-        ?.textContent?.replace(/employer est/i, '')
-        ?.trim(),
-    });
-
-    return {
-      siteId,
-      externalId,
-      externalUrl,
-      title,
-      companyName,
-      companyLogo,
-      location,
-      salary,
-      labels: [],
-      tags: [],
-    };
-  });
-
-  const validJobs = jobs.filter((job): job is ParsedJob => !!job);
-  return {
-    jobs: validJobs,
     listFound: true,
     elementsCount: jobElements.length,
   };
