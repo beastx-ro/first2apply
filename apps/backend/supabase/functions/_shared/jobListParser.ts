@@ -177,7 +177,7 @@ export async function parseJobsListUrl({
 /**
  * Parse jobs list from a site provided url.
  */
-async function parseSiteJobsList({
+export async function parseSiteJobsList({
   site,
   html,
   url,

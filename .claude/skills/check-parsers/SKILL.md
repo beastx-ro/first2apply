@@ -67,6 +67,6 @@ Below it, for every Broken or Degraded provider, list the affected link ids (fro
 
 Do not include user emails or user ids from the log metadata in the report.
 
-Finish with a short list of next steps, e.g. "robertHalf: fetch a failing URL and compare with the selectors in `apps/backend/supabase/functions/_shared/parsers/robertHalf.ts`". Parsers live in `apps/backend/supabase/functions/_shared/parsers/` or, for older ones, in `apps/backend/supabase/functions/_shared/jobListParser.ts`.
+Finish with a short list of next steps, e.g. "robertHalf: run `/verify-parsers robertHalf=<failing url>` to render the live page and run the parser on it". Parsers live in `apps/backend/supabase/functions/_shared/parsers/` or, for older ones, in `apps/backend/supabase/functions/_shared/jobListParser.ts`.
 
 This skill only reads logs: do not change code or run Supabase commands as part of it.

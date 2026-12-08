@@ -1,0 +1,16 @@
+{
+  "linkedin": "https://www.linkedin.com/jobs/search/?keywords=software%20engineer&location=United%20States",
+  "glassdoor": "https://www.glassdoor.com/Job/software-engineer-jobs-SRCH_KO0,17.htm",
+  "indeed": "https://www.indeed.com/jobs?q=software+engineer&l=New+York%2C+NY",
+  "remoteok": "https://remoteok.com/remote-dev-jobs",
+  "weworkremotely": "https://weworkremotely.com/categories/remote-full-stack-programming-jobs",
+  "dice": "https://www.dice.com/jobs?q=software%20engineer",
+  "flexjobs": "https://www.flexjobs.com/search?searchkeyword=software%20developer&anywhereinus=0&anywhereinworld=1",
+  "remotive": "https://remotive.com/remote-jobs/software-development",
+  "remoteio": "https://remote.io/remote-jobs/customer-service",
+  "builtin": "https://builtin.com/jobs?search=software+engineer",
+  "robertHalf": "https://www.roberthalf.com/us/en/jobs/all/project-manager",
+  "usaJobs": "https://www.usajobs.gov/search/results/?k=software",
+  "talent": "https://www.talent.com/jobs?k=software+engineer&l=New+York%2C+NY",
+  "hiringCafe": "https://hiring.cafe/?searchState=%7B%22searchQuery%22%3A%22software+engineer%22%7D"
+}
