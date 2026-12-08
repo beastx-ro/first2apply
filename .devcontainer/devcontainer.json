@@ -17,6 +17,7 @@
   // gh and git use the GitHub token from BEASTX_GH_TOKEN on the host, and git commits as
   // BEASTX_GIT_USER_NAME / BEASTX_GIT_USER_EMAIL, when they are set (see post-start.sh).
   "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/node/.deno/bin",
     "GH_TOKEN": "${localEnv:BEASTX_GH_TOKEN}",
     "BEASTX_GIT_USER_NAME": "${localEnv:BEASTX_GIT_USER_NAME}",
     "BEASTX_GIT_USER_EMAIL": "${localEnv:BEASTX_GIT_USER_EMAIL}"

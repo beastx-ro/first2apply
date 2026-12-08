@@ -1,0 +1,240 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@deno/installer-shell-setup@*": "0.3.4"
+  },
+  "jsr": {
+    "@deno/installer-shell-setup@0.3.4": {
+      "integrity": "48665d1a737d487cce6874bc97bba70a5aeffa7053aca3f60df93c6fab8963b4"
+    }
+  },
+  "workspace": {
+    "packageJson": {
+      "dependencies": [
+        "npm:@actions/core@^1.11.1",
+        "npm:@actions/http-client@^3.0.2",
+        "npm:@amplitude/analytics-node@^1.5.35",
+        "npm:@commitlint/cli@^19.8.1",
+        "npm:@commitlint/config-conventional@^19.8.1",
+        "npm:@eslint/eslintrc@^3.3.3",
+        "npm:@eslint/js@^9.39.2",
+        "npm:@hookform/resolvers@^3.10.0",
+        "npm:@logdna/logger@^2.6.11",
+        "npm:@radix-ui/react-accordion@^1.2.12",
+        "npm:@radix-ui/react-alert-dialog@^1.1.15",
+        "npm:@radix-ui/react-avatar@^1.1.11",
+        "npm:@radix-ui/react-checkbox@^1.3.3",
+        "npm:@radix-ui/react-collapsible@^1.1.12",
+        "npm:@radix-ui/react-dialog@^1.1.15",
+        "npm:@radix-ui/react-dropdown-menu@^2.1.16",
+        "npm:@radix-ui/react-icons@^1.3.2",
+        "npm:@radix-ui/react-label@^2.1.8",
+        "npm:@radix-ui/react-menubar@^1.1.16",
+        "npm:@radix-ui/react-popover@^1.1.15",
+        "npm:@radix-ui/react-radio-group@^1.3.8",
+        "npm:@radix-ui/react-select@^2.2.6",
+        "npm:@radix-ui/react-separator@^1.1.8",
+        "npm:@radix-ui/react-slot@^1.2.4",
+        "npm:@radix-ui/react-switch@^1.2.6",
+        "npm:@radix-ui/react-tabs@^1.1.13",
+        "npm:@radix-ui/react-toast@^1.2.15",
+        "npm:@radix-ui/react-tooltip@^1.2.8",
+        "npm:@release-it/conventional-changelog@^8.0.2",
+        "npm:@slack/webhook@^7.0.7",
+        "npm:@supabase/ssr@0.8",
+        "npm:@supabase/supabase-js@^2.95.3",
+        "npm:@trivago/prettier-plugin-sort-imports@^4.3.0",
+        "npm:@types/lodash@^4.17.23",
+        "npm:@types/luxon@^3.7.1",
+        "npm:@types/node-cron@^3.0.11",
+        "npm:@types/node@^20.19.33",
+        "npm:@types/react-dom@^19.2.3",
+        "npm:@types/react@^19.2.14",
+        "npm:@types/semver@^7.7.1",
+        "npm:@types/url-join@^4.0.3",
+        "npm:@typescript-eslint/eslint-plugin@^7.18.0",
+        "npm:@typescript-eslint/parser@^7.18.0",
+        "npm:@vercel/webpack-asset-relocator-loader@^1.10.0",
+        "npm:autoprefixer@^10.4.24",
+        "npm:axios@^1.13.5",
+        "npm:babel-plugin-react-compiler@1.0.0",
+        "npm:babel-runtime@^6.26.0",
+        "npm:class-variance-authority@~0.7.1",
+        "npm:clsx@^2.1.1",
+        "npm:copy-webpack-plugin@^12.0.2",
+        "npm:css-loader@^6.11.0",
+        "npm:dotenv@^16.6.1",
+        "npm:electron-squirrel-startup@^1.0.1",
+        "npm:electron-store@^8.2.0",
+        "npm:eslint-config-next@16.0.3",
+        "npm:eslint-config-prettier@^9.1.2",
+        "npm:eslint-plugin-import@^2.32.0",
+        "npm:eslint-plugin-prettier@^5.5.5",
+        "npm:eslint@^9.39.2",
+        "npm:exponential-backoff@^3.1.3",
+        "npm:fork-ts-checker-webpack-plugin@^7.3.0",
+        "npm:globals@^15.15.0",
+        "npm:husky@^9.1.7",
+        "npm:javascript-time-ago@^2.6.2",
+        "npm:jest@^29.7.0",
+        "npm:json-2-csv@^5.5.10",
+        "npm:lint-staged@^15.5.2",
+        "npm:lodash@^4.17.23",
+        "npm:lucide-react@0.453",
+        "npm:luxon@^3.7.2",
+        "npm:next-themes@~0.2.1",
+        "npm:next@16.1.6",
+        "npm:node-cron@^3.0.3",
+        "npm:node-loader@^2.1.0",
+        "npm:nodemon@^3.1.11",
+        "npm:nx@16.3.2",
+        "npm:pino-pretty@^11.3.0",
+        "npm:postcss-loader@^7.3.4",
+        "npm:postcss@^8.5.6",
+        "npm:prettier-plugin-tailwindcss@~0.7.2",
+        "npm:prettier@^3.8.1",
+        "npm:react-dom@19.2.0",
+        "npm:react-hook-form@^7.71.1",
+        "npm:react-hotkeys-hook@^4.6.2",
+        "npm:react-infinite-scroll-component@^6.1.1",
+        "npm:react-markdown@^9.1.0",
+        "npm:react-router-dom@^6.30.3",
+        "npm:react-textarea-autosize@^8.5.9",
+        "npm:react-time-ago@^7.4.1",
+        "npm:react@19.2.0",
+        "npm:rehype-raw@7",
+        "npm:release-it@^17.11.0",
+        "npm:remark-gfm@^4.0.1",
+        "npm:semver@^7.7.4",
+        "npm:slackify-markdown@^4.5.0",
+        "npm:style-loader@^3.3.4",
+        "npm:supabase@2.98.2",
+        "npm:supertest@^7.2.2",
+        "npm:tailwind-merge@^2.6.1",
+        "npm:tailwindcss-animate@^1.0.7",
+        "npm:tailwindcss@^3.4.19",
+        "npm:ts-jest@^29.4.6",
+        "npm:ts-loader@^9.5.4",
+        "npm:ts-node@^10.9.2",
+        "npm:typescript@^5.9.3",
+        "npm:url-join@^4.0.1",
+        "npm:zod@^3.25.76"
+      ]
+    },
+    "members": {
+      "apps/blog": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@headlessui/react@2.2.0",
+            "npm:@next/bundle-analyzer@15.2.4",
+            "npm:@svgr/webpack@^8.0.1",
+            "npm:@tailwindcss/forms@~0.5.9",
+            "npm:@tailwindcss/postcss@^4.0.5",
+            "npm:@tailwindcss/typography@~0.5.15",
+            "npm:@types/mdx@^2.0.12",
+            "npm:body-scroll-lock@^4.0.0-beta.0",
+            "npm:contentlayer2@0.5.5",
+            "npm:cross-env@^7.0.3",
+            "npm:esbuild@0.25.2",
+            "npm:github-slugger@2",
+            "npm:gray-matter@^4.0.2",
+            "npm:hast-util-from-html-isomorphic@2",
+            "npm:image-size@2.0.1",
+            "npm:next-contentlayer2@0.5.5",
+            "npm:next-themes@~0.4.6",
+            "npm:pliny@0.4.1",
+            "npm:reading-time@1.5.0",
+            "npm:rehype-autolink-headings@^7.1.0",
+            "npm:rehype-citation@^2.3.0",
+            "npm:rehype-katex-notranslate@^1.1.4",
+            "npm:rehype-katex@7",
+            "npm:rehype-preset-minify@7.0.0",
+            "npm:rehype-prism-plus@2",
+            "npm:rehype-slug@6",
+            "npm:remark-gfm@4",
+            "npm:remark-github-blockquote-alert@^1.2.1",
+            "npm:remark-math@6",
+            "npm:remark@15",
+            "npm:unist-util-visit@5"
+          ]
+        }
+      },
+      "apps/desktopProbe": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@electron-forge/cli@^7.10.2",
+            "npm:@electron-forge/maker-appx@^7.10.2",
+            "npm:@electron-forge/maker-deb@^7.10.2",
+            "npm:@electron-forge/maker-dmg@^7.10.2",
+            "npm:@electron-forge/maker-flatpak@^7.10.2",
+            "npm:@electron-forge/maker-rpm@^7.10.2",
+            "npm:@electron-forge/maker-squirrel@^7.10.2",
+            "npm:@electron-forge/maker-zip@^7.10.2",
+            "npm:@electron-forge/plugin-auto-unpack-natives@^7.10.2",
+            "npm:@electron-forge/plugin-fuses@^7.10.2",
+            "npm:@electron-forge/plugin-webpack@^7.10.2",
+            "npm:@electron-forge/publisher-s3@^7.10.2",
+            "npm:@electron-forge/shared-types@^7.10.2",
+            "npm:@electron/fuses@^1.8.0",
+            "npm:electron@^41.3.0"
+          ]
+        }
+      },
+      "apps/invoiceDownloader": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@types/xml2js@~0.4.14",
+            "npm:stripe@^18.3.0",
+            "npm:xml2js@~0.6.2"
+          ]
+        }
+      },
+      "apps/landingPage": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@next/third-parties@14.2.0-canary.34",
+            "npm:embla-carousel-autoplay@^8.5.2",
+            "npm:embla-carousel-react@^8.5.2"
+          ]
+        }
+      },
+      "apps/webapp": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@tailwindcss/postcss@4",
+            "npm:tailwindcss@4"
+          ]
+        }
+      },
+      "libraries/ui": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@hookform/resolvers@^3.10.0",
+            "npm:@radix-ui/react-accordion@^1.2.12",
+            "npm:@radix-ui/react-alert-dialog@^1.1.15",
+            "npm:@radix-ui/react-avatar@^1.1.10",
+            "npm:@radix-ui/react-checkbox@^1.3.3",
+            "npm:@radix-ui/react-collapsible@^1.1.12",
+            "npm:@radix-ui/react-dialog@^1.1.15",
+            "npm:@radix-ui/react-dropdown-menu@^2.1.16",
+            "npm:@radix-ui/react-label@^2.1.7",
+            "npm:@radix-ui/react-menubar@^1.1.16",
+            "npm:@radix-ui/react-popover@^1.1.15",
+            "npm:@radix-ui/react-progress@^1.1.1",
+            "npm:@radix-ui/react-radio-group@^1.3.8",
+            "npm:@radix-ui/react-select@^2.2.6",
+            "npm:@radix-ui/react-separator@^1.1.7",
+            "npm:@radix-ui/react-slider@^1.2.1",
+            "npm:@radix-ui/react-slot@^1.2.3",
+            "npm:@radix-ui/react-switch@^1.2.6",
+            "npm:@radix-ui/react-tabs@^1.1.13",
+            "npm:@radix-ui/react-toast@^1.2.15",
+            "npm:@radix-ui/react-tooltip@^1.2.8",
+            "npm:embla-carousel-react@^8.6.0",
+            "npm:zod@^3.25.76"
+          ]
+        }
+      }
+    }
+  }
+}
