@@ -15,3 +15,7 @@ pnpm install --frozen-lockfile
 # Installed into ~/.deno; devcontainer.json adds ~/.deno/bin to PATH.
 DENO_VERSION="v2.9.8"
 curl -fsSL https://deno.land/install.sh | sh -s -- -y --no-modify-path "${DENO_VERSION}"
+
+# Headless Chromium (plus its system libraries) for scripts/render-page.mjs, which renders
+# job board pages the way the desktop app sees them. Used when fixing parsers.
+pnpm exec playwright install --with-deps chromium
