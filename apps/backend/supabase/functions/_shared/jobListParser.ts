@@ -4,7 +4,6 @@ import { DbSchema, JobType, Link, SiteProvider, User } from '@first2apply/core';
 import { SupabaseClient } from '@supabase/supabasefork';
 import { DOMParser, Element } from 'deno-dom-wasm';
 import { encodeHex } from 'jsr:@std/encoding/hex';
-import turndown from 'turndown';
 
 import { parseCustomJobs } from './customJobsParser.ts';
 import { EdgeFunctionAuthorizedContext } from './edgeFunctions.ts';
@@ -15,12 +14,8 @@ import { parseHiringCafeJobs } from './parsers/hiringCafe.ts';
 import { parseLinkedInJobs } from './parsers/linkedin.ts';
 import { JobSiteParseResult, ParsedJob } from './parsers/parserTypes.ts';
 import { parseRemoteioJobs } from './parsers/remoteio.ts';
+import { parseRobertHalfJobs } from './parsers/robertHalf.ts';
 import { checkUserSubscription } from './subscription.ts';
-
-const turndownService = new turndown({
-  bulletListMarker: '-',
-  codeBlockStyle: 'fenced',
-});
 
 /**
  * Helper used to parse a salary string.
@@ -965,94 +960,6 @@ export function parseNaukriJobs({ siteId, html }: { siteId: number; html: string
       title,
       companyName,
       location,
-      tags,
-      labels: [],
-    };
-  });
-
-  const validJobs = jobs.filter((job): job is ParsedJob => !!job);
-  return {
-    jobs: validJobs,
-    listFound: true,
-    elementsCount: jobElements.length,
-  };
-}
-
-/**
- * Method used to parse a robert half job page.
- */
-export function parseRobertHalfJobs({ siteId, html }: { siteId: number; html: string }): JobSiteParseResult {
-  const document = new DOMParser().parseFromString(html, 'text/html');
-  if (!document) throw new Error('Could not parse html');
-
-  const notFoundNode = document.querySelector(`rhcl-block-copy[component-title="No matching jobs found"]`);
-  if (notFoundNode) {
-    return {
-      jobs: [],
-      listFound: true,
-      elementsCount: 0,
-    };
-  }
-
-  const jobsList = document.querySelector('rhcl-job-card')?.parentElement?.parentElement?.parentElement;
-  if (!jobsList)
-    return {
-      jobs: [],
-      listFound: false,
-      elementsCount: 0,
-    };
-  const jobElements = Array.from(jobsList.querySelectorAll('rhcl-job-card')) as Element[];
-
-  const jobs = jobElements.map((el): ParsedJob | null => {
-    const externalId = el.getAttribute('job-id')?.trim();
-    if (!externalId) return null;
-
-    const externalUrl = el.getAttribute('destination')?.trim();
-    if (!externalUrl) return null;
-
-    const title = el.getAttribute('headline')?.trim();
-    if (!title) return null;
-
-    const companyName = 'N/A';
-
-    const location = el.getAttribute('location')?.trim();
-    const salaryMin = el.getAttribute('salary-min')?.trim();
-    const salaryMax = el.getAttribute('salary-max')?.trim();
-    const salaryCurrency = el.getAttribute('salary-currency')?.trim();
-    const salaryPeriod = el.getAttribute('salary-period')?.trim();
-    let salary = undefined;
-    if (salaryMin && salaryMax && salaryMax !== '0' && salaryMin !== '0') {
-      const formatValue = (value: string) => {
-        const denominator = salaryPeriod?.toLowerCase().includes('hour') ? 1 : 1000;
-        const suffix = salaryPeriod?.toLowerCase().includes('hour') ? '' : 'k';
-        return `${parseFloat(value) / denominator}${suffix}`;
-      };
-      salary = `${salaryCurrency} ${formatValue(salaryMin)} - ${formatValue(salaryMax)} ${salaryPeriod}`.trim();
-    }
-
-    const worksite = el.getAttribute('worksite')?.trim().toLowerCase();
-    const jobType: JobType | undefined = worksite?.includes('remote')
-      ? 'remote'
-      : worksite?.includes('hybrid')
-        ? 'hybrid'
-        : worksite?.includes('onsite')
-          ? 'onsite'
-          : undefined;
-
-    const copy = el.getAttribute('copy')?.trim();
-    const description = copy ? turndownService.turndown(copy) : undefined;
-    const tags = [el.getAttribute('type')?.trim() ?? ''];
-
-    return {
-      siteId,
-      externalId,
-      externalUrl,
-      title,
-      companyName,
-      location,
-      salary,
-      jobType,
-      description,
       tags,
       labels: [],
     };
