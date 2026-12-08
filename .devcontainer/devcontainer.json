@@ -1,0 +1,43 @@
+// Fully contained setup: nothing is bind-mounted from the host.
+// Open with "Dev Containers: Clone Repository in Container Volume..." so the
+// source code also lives in a Docker volume (see README).
+// The containers (workspace + supporting services) are defined in docker-compose.yml.
+{
+  "name": "first2apply",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteUser": "node",
+
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+
+  // gh and git use the GitHub token from BEASTX_GH_TOKEN on the host, and git commits as
+  // BEASTX_GIT_USER_NAME / BEASTX_GIT_USER_EMAIL, when they are set (see post-start.sh).
+  "remoteEnv": {
+    "GH_TOKEN": "${localEnv:BEASTX_GH_TOKEN}",
+    "BEASTX_GIT_USER_NAME": "${localEnv:BEASTX_GIT_USER_NAME}",
+    "BEASTX_GIT_USER_EMAIL": "${localEnv:BEASTX_GIT_USER_EMAIL}"
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash .devcontainer/post-start.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "nrwl.angular-console",
+        "esbenp.prettier-vscode",
+        "editorconfig.editorconfig"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "terminal.integrated.defaultProfile.linux": "zsh"
+      }
+    }
+  }
+}

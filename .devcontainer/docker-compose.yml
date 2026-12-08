@@ -1,0 +1,24 @@
+# Started by "Clone Repository in Container Volume": the Dev Containers extension mounts the cloned
+# repo's volume at /workspaces itself, so the source tree is not mounted here.
+# VS Code attaches to the "workspace" service. Add supporting services alongside
+# it and reach them by service name on the Compose network (e.g. postgres:5432).
+name: first2apply-devcontainer
+
+services:
+  workspace:
+    image: mcr.microsoft.com/devcontainers/typescript-node:26
+    volumes:
+      # Claude Code sign-in, settings, sessions and memory (CLAUDE_CONFIG_DIR below), kept in a
+      # container-only volume so sign-in survives rebuilds.
+      - claude-home:/home/node/.claude
+    environment:
+      NX_NO_CLOUD: "true"
+      # Keeps .claude.json inside the volume too (by default it sits at ~/.claude.json).
+      CLAUDE_CONFIG_DIR: /home/node/.claude
+    # Keep the container running so VS Code can attach to it.
+    command: sleep infinity
+
+volumes:
+  claude-home:
+    # Fixed name so the existing volume (and Claude Code sign-in) is reused.
+    name: first2apply-claude-home
