@@ -15,9 +15,11 @@ export function parseHiringCafeJobs({ siteId, html }: { siteId: number; html: st
   if (allJobLinks.length === 0) {
     // Detect if the page structure was recognized at all (app shell loaded)
     const hasAppShell = !!document.querySelector('a[href*="/company/"], a[href*="/org/"]');
+    // A search with no results renders "You're all caught up!" in place of the job cards.
+    const hasEmptyState = /all caught up/i.test(html);
     return {
       jobs: [],
-      listFound: hasAppShell,
+      listFound: hasAppShell || hasEmptyState,
       elementsCount: 0,
     };
   }
