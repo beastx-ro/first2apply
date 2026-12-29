@@ -17,6 +17,9 @@ const hiringCafeUrl = new URL('./__fixtures__/jobBoards/hiringcafe.html', import
 const hiringCafeNoResultsUrl = new URL('./__fixtures__/jobBoards/hiringcafe-no-results.html', import.meta.url);
 const glassdoorUrl = new URL('./__fixtures__/jobBoards/glassdoor.html', import.meta.url);
 const glassdoorNoResultsUrl = new URL('./__fixtures__/jobBoards/glassdoor-no-results.html', import.meta.url);
+const remoteioSearchUrl = new URL('./__fixtures__/jobBoards/remoteio-search.html', import.meta.url);
+const remoteioNoResultsUrl = new URL('./__fixtures__/jobBoards/remoteio-no-results.html', import.meta.url);
+const remoteioErrorUrl = new URL('./__fixtures__/jobBoards/remoteio-error.html', import.meta.url);
 const remotiveUrl = new URL('./__fixtures__/jobBoards/remotive.html', import.meta.url);
 const remotiveNoResultsUrl = new URL('./__fixtures__/jobBoards/remotive-no-results.html', import.meta.url);
 const robertHalfUrl = new URL('./__fixtures__/jobBoards/roberthalf.html', import.meta.url);
@@ -169,6 +172,62 @@ Deno.test('Remote.io job parsing', async () => {
   assertEquals(lastJob.salary, '$84,800 / year');
   assertEquals(lastJob.tags, ['Customer Service', '5d']);
   assert(lastJob.companyLogo, 'Company logo should be parsed');
+});
+
+Deno.test('Remote.io search page parsing', async () => {
+  const fileContent = await Deno.readTextFile(remoteioSearchUrl);
+
+  const result = parseRemoteioJobs({
+    siteId: 101,
+    html: fileContent,
+  });
+
+  assert(result.listFound, 'Expected Remote.io list markup to be located');
+  assertEquals(result.elementsCount, 3);
+  assertEquals(result.jobs.length, 3);
+
+  const [firstJob, noSalaryJob] = result.jobs;
+  assertEquals(firstJob, {
+    siteId: 101,
+    externalId: 'card-job-a3941c74-557a-4b76-aefc-3fa3eb62d477',
+    externalUrl: 'https://remote.io/remote-jobs/marketing/senior-product-marketing-manager-at-trm-labs-4230386',
+    title: 'Senior Product Marketing Manager',
+    companyName: 'TRM Labs',
+    companyLogo: 'https://remote.io/api/storage/logos/trm-labs-1772211736036-webp.webp',
+    jobType: 'remote',
+    location: 'United States',
+    salary: '$175,000 - $208,000 / year',
+    tags: ['Marketing', '8h'],
+    labels: [],
+  });
+
+  assertEquals(noSalaryJob.companyName, 'Torq');
+  assertEquals(noSalaryJob.salary, undefined);
+});
+
+Deno.test('Remote.io no results page', async () => {
+  const fileContent = await Deno.readTextFile(remoteioNoResultsUrl);
+
+  const result = parseRemoteioJobs({
+    siteId: 101,
+    html: fileContent,
+  });
+
+  assert(result.listFound, 'Expected an empty Remote.io result page to count as a valid list');
+  assertEquals(result.elementsCount, 0);
+  assertEquals(result.jobs.length, 0);
+});
+
+Deno.test('Remote.io error page counts as a parse failure', async () => {
+  const fileContent = await Deno.readTextFile(remoteioErrorUrl);
+
+  const result = parseRemoteioJobs({
+    siteId: 101,
+    html: fileContent,
+  });
+
+  assertEquals(result.listFound, false);
+  assertEquals(result.jobs.length, 0);
 });
 
 Deno.test('Hiring Cafe job parsing', async () => {
