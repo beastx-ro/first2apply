@@ -14,6 +14,7 @@ import { parseHiringCafeJobs } from './parsers/hiringCafe.ts';
 import { parseLinkedInJobs } from './parsers/linkedin.ts';
 import { JobSiteParseResult, ParsedJob } from './parsers/parserTypes.ts';
 import { parseRemoteioJobs } from './parsers/remoteio.ts';
+import { parseRemotiveJobs } from './parsers/remotive.ts';
 import { parseRobertHalfJobs } from './parsers/robertHalf.ts';
 import { parseWeWorkRemotelyJobs } from './parsers/weworkremotely.ts';
 import { checkUserSubscription } from './subscription.ts';
@@ -648,74 +649,6 @@ export function parseEchojobsJobs({ siteId, html }: { siteId: number; html: stri
       companyLogo,
       location,
       salary,
-      labels: [],
-      tags: [],
-    };
-  });
-
-  const validJobs = jobs.filter((job): job is ParsedJob => !!job);
-  return {
-    jobs: validJobs,
-    listFound: true,
-    elementsCount: jobElements.length,
-  };
-}
-
-/**
- * Method used to parse a remotive job page.
- */
-export function parseRemotiveJobs({ siteId, html }: { siteId: number; html: string }): JobSiteParseResult {
-  const document = new DOMParser().parseFromString(html, 'text/html');
-  if (!document) throw new Error('Could not parse html');
-
-  const jobsList = document.querySelector('#hits > ul');
-  if (!jobsList) {
-    return {
-      jobs: [],
-      listFound: false,
-      elementsCount: 0,
-    };
-  }
-
-  let jobElements = Array.from(jobsList.querySelectorAll('li')) as Element[];
-  if (jobElements.length === 0) {
-    jobElements = Array.from(jobsList.querySelectorAll('div[x-data]')) as Element[];
-  }
-
-  const jobs = jobElements.map((el): ParsedJob | null => {
-    const jobTitle = el?.querySelector('.job-tile-title a');
-    if (!jobTitle) return null;
-
-    const externalUrl = jobTitle.getAttribute('href')?.trim();
-    if (!externalUrl) return null;
-
-    const externalId = externalUrl.split('?')[0].split('/').pop();
-    if (!externalId) return null;
-
-    const title = jobTitle.querySelector('span')?.textContent?.trim();
-    if (!title) return null;
-
-    const companyName = jobTitle.querySelector('span:nth-child(3)')?.textContent?.trim();
-    if (!companyName) return null;
-
-    const companyLogo =
-      el.querySelector('.company-page-logo-container')?.querySelector('img')?.getAttribute('src') || undefined;
-
-    const locations = Array.from(el.querySelectorAll('.job-tile-location')) as Element[];
-
-    const location = [...new Set(locations.map((loc) => loc.textContent.trim().replace(/[^a-zA-Z\s,]/g, '')))]
-      .filter(Boolean)
-      .join(', ');
-
-    return {
-      siteId,
-      externalId,
-      externalUrl,
-      title,
-      companyName,
-      companyLogo,
-      jobType: 'remote',
-      location,
       labels: [],
       tags: [],
     };
