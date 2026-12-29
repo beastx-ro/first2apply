@@ -11,6 +11,8 @@ services:
       # Claude Code sign-in, settings, sessions and memory (CLAUDE_CONFIG_DIR below), kept in a
       # container-only volume so sign-in survives rebuilds.
       - claude-home:/home/node/.claude
+      # Same for Codex: sign-in, config.toml and sessions.
+      - codex-home:/home/node/.codex
     environment:
       NX_NO_CLOUD: "true"
       # Keeps .claude.json inside the volume too (by default it sits at ~/.claude.json).
@@ -22,3 +24,5 @@ volumes:
   claude-home:
     # Fixed name so the existing volume (and Claude Code sign-in) is reused.
     name: first2apply-claude-home
+  codex-home:
+    name: first2apply-codex-home

@@ -31,7 +31,8 @@
       "extensions": [
         "nrwl.angular-console",
         "esbenp.prettier-vscode",
-        "editorconfig.editorconfig"
+        "editorconfig.editorconfig",
+        "openai.chatgpt"
       ],
       "settings": {
         "editor.defaultFormatter": "esbenp.prettier-vscode",
