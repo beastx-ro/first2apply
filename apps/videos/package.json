@@ -1,0 +1,19 @@
+{
+  "name": "@first2apply/videos",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Short marketing videos, rendered with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "preview": "node scripts/render.mjs --preview",
+    "render": "node scripts/render.mjs",
+    "typecheck": "tsc --noEmit",
+    "prettier": "prettier --check \"src/**/*.{ts,tsx}\""
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@remotion/cli": "4.0.552",
+    "remotion": "4.0.552"
+  }
+}
