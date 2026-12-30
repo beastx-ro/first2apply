@@ -50,6 +50,7 @@ Happy posts about finally getting a job do very well too, so not everything has 
 
 ## Saved threads
 
+- 2026-12-30: ["What are the best auto apply tools to use in 2027"](https://www.reddit.com/r/jobsearchhell/comments/1yx8hsa/what_are_the_best_auto_apply_tools_to_use_in_2027/) (r/jobsearchhell). Someone asks for real experience with JobCopilot, AIApply, LoopCV and Tsenta, and nobody shares any results. Comments worry about applying to jobs you don't qualify for, applications sent with "missing information", and whether these tools lead to interviews. One developer promotes their own tool, and a vague comment recommends Tsenta. Reviews of these four tools are in [auto-apply-reviews.md](auto-apply-reviews.md).
 - 2026-12-29: ["Is there actually a tool that can find jobs across the entire internet and automatically apply to them?"](https://www.reddit.com/r/jobsearch/comments/1ywi87f/is_there_actually_a_tool_that_can_find_jobs/) (r/jobsearch). A developer asks why nobody has built it, and is thinking about building an open source one. Several comments prefer targeted applications that a person approves, and others promote their own tools.
 
 ## Keep in mind
