@@ -109,7 +109,7 @@
         "npm:semver@^7.7.4",
         "npm:slackify-markdown@^4.5.0",
         "npm:style-loader@^3.3.4",
-        "npm:supabase@2.98.2",
+        "npm:supabase@3.8.0",
         "npm:supertest@^7.2.2",
         "npm:tailwind-merge@^2.6.1",
         "npm:tailwindcss-animate@^1.0.7",
