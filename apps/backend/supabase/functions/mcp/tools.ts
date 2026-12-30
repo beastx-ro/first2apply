@@ -102,7 +102,8 @@ export function createF2aMcpServer({
           supabase.rpc('list_jobs', {
             jobs_status: STATUS_TO_DB[status],
             jobs_after: cursor ?? null,
-            jobs_page_size: limit,
+            // one extra, to know if there is a next page
+            jobs_page_size: limit + 1,
             jobs_search: search,
             jobs_link_ids: link_ids,
             jobs_labels: labels,
@@ -111,11 +112,12 @@ export function createF2aMcpServer({
         ]);
         if (jobsResult.error) throw jobsResult.error;
 
-        const jobs = (jobsResult.data ?? []) as Job[];
+        const rows = (jobsResult.data ?? []) as Job[];
+        const jobs = rows.slice(0, limit);
         const lastJob = jobs.at(-1);
         return {
           jobs: jobs.map((job) => formatJob(job, siteNames)),
-          next_cursor: lastJob && jobs.length === limit ? `${lastJob.id}!${lastJob.updated_at}` : undefined,
+          next_cursor: lastJob && rows.length > limit ? `${lastJob.id}!${lastJob.updated_at}` : undefined,
         };
       }),
   );
