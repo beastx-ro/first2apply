@@ -46,3 +46,4 @@ Compare hooks by how long people watch, and videos by saves, shares and profile 
 
 | Date | Theme | Format | Hook | Setting | TikTok | Instagram | LinkedIn | Learned |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-29 | Bad filters | Chart | "My job search, in one chart." | Sankey, no voice | [video](https://tiktok.com/@first2apply/video/7724772074094431527) | [reel](https://www.instagram.com/reel/DhikH8MoIdT/) | draft | |

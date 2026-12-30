@@ -32,10 +32,18 @@ Suggested order for the first four: 13, 14, 2, 1. Cut #1 to about 8 seconds firs
 | 10 | Tricks | "Find jobs that aren't on LinkedIn." | Google search on company hiring sites | idea |
 | 11 | Founder | "I got tired of refreshing LinkedIn, so I built this." | Short story over app footage | idea |
 | 12 | Proof | A real "I got the job" review | Review on screen, quoted exactly (needs permission) | idea |
-| 13 | Bad filters | "My job search, in one chart." | Animated Sankey diagram, gets more absurd as it goes. [Draft](./drafts.md#my-job-search-in-one-chart) | rendered |
+| 13 | Bad filters | "My job search, in one chart." | Animated Sankey diagram, gets more absurd as it goes. [Draft](./drafts.md#my-job-search-in-one-chart) | posted |
 | 14 | Bad filters | "If LinkedIn was a person." | Text chat, could become a series. [Draft](./drafts.md#if-linkedin-was-a-person) | draft |
 | 15 | Mixed | Six-second memes | One short scene, one or two lines of text. [Drafts](./drafts.md#six-second-memes) | draft |
 | 16 | Founder | "I couldn't stop checking job boards, so I built this. Here's the code." | Founder story and open source. [Draft](./drafts.md#founder-and-open-source) | draft |
+| 17 | Bad filters | "Sort by: most recent." | Someone tries every filter and button, and the same promoted job stays on top | idea |
+| 18 | Stop refreshing | "My screen time report is in." | Fake weekly report. The job board beats every social app, by a lot | idea |
+| 19 | Stop refreshing | "I'm taking Sunday off from job searching." | The clock runs through Sunday, with a quick check every hour | idea |
+| 20 | Bad filters | "Location: remote. Type: hybrid." | A job ad where every new line contradicts the one before | idea |
+| 21 | Mixed | "You: 2 hours. Them: 2 seconds." | Split screen: writing the application, and rejecting it | idea |
+| 22 | Late alerts | "Does applying early really help?" | Honest answer from both sides: it depends on how the company reviews | idea |
+
+Ideas 17-22 come from the [Reddit research](./reddit-research.md).
 
 ## Backlog
 

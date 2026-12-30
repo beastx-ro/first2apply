@@ -29,6 +29,7 @@ Checked against the code on 2026-12-29. Update this when the product changes.
 | Topic | True today | Don't say |
 |---|---|---|
 | Speed | Scans every hour by default, every 30 minutes at best, while the computer is on | "Instant", "real time", "every 10 minutes" |
+| Applying early | Helps when a company reviews applications as they come in ([research](./reddit-research.md)) | "Apply first and get hired", "early applicants always win" |
 | AI filter | Pro only. Reads title, location, tags and description. Keeps the job when unsure | "Remote means remote", "never see a bad job again" |
 | Company blacklist | Pro only. Needs the exact company name | "Blocks all recruitment agencies" |
 | Duplicates | Skips the exact same listing. Reposts and copies on other boards still show up | "Never see the same job twice" |
