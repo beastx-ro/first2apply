@@ -2,6 +2,10 @@
 # working directory name when running `supabase init`.
 project_id = "first2apply"
 
+[local]
+# Lets the reverse proxy of the dev container reach Supabase, the default is 127.0.0.1
+listen_address = "0.0.0.0"
+
 [api]
 enabled = true
 # Port to use for the API URL.
@@ -52,7 +56,7 @@ api_url = "http://127.0.0.1"
 
 # Email testing server. Emails sent with the local dev setup are not actually sent - rather, they
 # are monitored, and you can view the emails that would have been sent from the web interface.
-[inbucket]
+[local_smtp]
 enabled = true
 # Port to use for the email testing server web interface.
 port = 54324
@@ -69,9 +73,11 @@ file_size_limit = "50MiB"
 enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
-site_url = "http://app.dev.first2apply.com:4000/"
+site_url = "https://app.local.first2apply.com"
+# The public URL of Supabase Auth, through the reverse proxy.
+external_url = "https://api.local.first2apply.com/auth/v1"
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-additional_redirect_urls = ["http://app.dev.first2apply.com:4000/","first2apply://**"]
+additional_redirect_urls = ["https://app.local.first2apply.com/","first2apply://**"]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
 # If disabled, the refresh token will never expire.
@@ -81,6 +87,19 @@ enable_refresh_token_rotation = true
 refresh_token_reuse_interval = 10
 # Allow/disallow new user signups to your project.
 enable_signup = true
+
+# OAuth server used by MCP clients to connect to a user's account
+[auth.oauth_server]
+enabled = true
+# Consent page in the webapp, relative to site_url
+authorization_url_path = "/oauth/consent"
+# MCP clients register themselves
+allow_dynamic_registration = true
+
+# Gives OAuth clients the mcp_client role, see seed.sql
+[auth.hook.custom_access_token]
+enabled = true
+uri = "pg-functions://postgres/public/custom_access_token_hook"
 
 [auth.email]
 # Allow/disallow new user signups via email to your project.
@@ -137,6 +156,10 @@ vector_port = 54328
 # Configure one of the supported backends: `postgres`, `bigquery`.
 backend = "postgres"
 
+# Runs without Docker when it isn't available, e.g. in the dev container
+[experimental.stack]
+enabled = true
+
 # Experimental features may be deprecated any time
 [experimental]
 # Configures Postgres storage engine to use OrioleDB (S3)
@@ -165,4 +188,8 @@ deno_version = 2
 verify_jwt = false
 
 [functions.handle-profile-change-webhook]
+verify_jwt = false
+
+# the mcp function verifies tokens itself, the gateway has to let the OAuth discovery requests through
+[functions.mcp]
 verify_jwt = false

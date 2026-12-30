@@ -43,7 +43,7 @@ services:
     env_file:
       - .env.example
       - .env
-    command: sh -x -c "npm i -g pnpm && pnpm i --frozen-lockfile --force && npx nx run-many -t dev --parallel --maxParallel=5"
+    command: sh -x -c "npm i -g pnpm && pnpm i --frozen-lockfile --force && npx nx run-many -t dev --parallel --maxParallel=5 --exclude=@first2apply/backend"
 
 networks:
   backend:

@@ -58,6 +58,11 @@ export const createLoggerWithMeta = (meta: Record<string, string>) => {
     indexMeta: true,
   });
 
+  // without a listener, a failed request to Mezmo crashes the whole function
+  mezmoLogger.on('error', (error: Error & { meta?: { actual?: string } }) => {
+    console.error(`failed to send logs to Mezmo: ${error.meta?.actual ?? error.message}`);
+  });
+
   return new Logger(mezmoLogger);
 };
 
