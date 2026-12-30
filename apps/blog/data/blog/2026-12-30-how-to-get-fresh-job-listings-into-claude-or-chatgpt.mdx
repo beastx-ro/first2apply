@@ -1,0 +1,103 @@
+---
+title: 'How to Get Fresh Job Listings into Claude or ChatGPT'
+date: '2026-12-30'
+tags: ['ai', 'chatgpt', 'job-search-hacks']
+draft: true
+summary: 'Four ways to give Claude or ChatGPT real, recent job listings: job alert emails, the Indeed and Dice connectors, and First 2 Apply. What each one covers, and a prompt for a daily shortlist.'
+---
+
+Don't rely on Claude or ChatGPT to find jobs with a plain web search. Give it a source it can read: your job alert emails, a job board connector, or a tool that collects jobs for you. Then ask it to compare those jobs with your resume.
+
+The free way to start is to send your job alerts to Gmail and connect Gmail to Claude or ChatGPT. The Indeed connector is even less work if you mostly use Indeed.
+
+We make First 2 Apply, one of the four options below. The other three work without it.
+
+## Why a plain web search isn't enough
+
+A web search can miss jobs, especially on sites that ask you to log in. It can also bring back pages for jobs that are already closed. The AI is good at reading and comparing jobs, but it needs a good list to start from.
+
+## The four options
+
+| Option           | Jobs it can see                      | What you need                                  |
+| ---------------- | ------------------------------------ | ---------------------------------------------- |
+| Job alert emails | Any board that sends alerts by email | Gmail connected to Claude or ChatGPT           |
+| Indeed connector | Indeed                               | An Indeed account                              |
+| Dice connector   | Tech jobs on Dice                    | A paid Claude or ChatGPT plan, no Dice account |
+| First 2 Apply    | Your saved searches on 13 job boards | The desktop app and a trial or subscription    |
+
+### 1. Job alert emails
+
+1. Turn on email alerts on the job boards you use.
+2. In Gmail, create a filter that puts those emails under one label, such as `Job Alerts`.
+3. Connect Gmail in the settings of Claude or ChatGPT.
+4. Ask: "Read the emails labeled Job Alerts from the last 24 hours and list every job in them."
+
+This works with almost any board. The weak spot is timing and detail: [LinkedIn sends alerts daily or weekly](https://www.linkedin.com/help/linkedin/answer/a511279), and an alert email doesn't usually include the full job description.
+
+### 2. The Indeed connector
+
+Indeed has a [connector for Claude](https://claude.com/marketplace/connectors/indeed) and an [app in ChatGPT](https://www.indeed.com/news/releases/indeed-launches-app-in-chatgpt). Both can search Indeed from the chat. In Claude, it can also read the full job description.
+
+It's the least work of the four, but it only covers Indeed.
+
+### 3. The Dice connector
+
+Dice, a job board for tech, has a connector too. [Its guide](https://www.dice.com/career-advice/how-to-connect-the-dice-mcp-server-to-your-ai-assistant) covers Claude, ChatGPT and Gemini CLI. You don't need a Dice account, but the guide asks for a paid Claude or ChatGPT plan.
+
+It's a good addition to the Indeed connector if you work in tech.
+
+### 4. First 2 Apply
+
+[First 2 Apply](https://first2apply.com) is a desktop app that checks your saved searches on LinkedIn, Indeed, Glassdoor, Dice and nine other boards, every hour by default. Once connected, Claude or ChatGPT can read the jobs it found, with their descriptions.
+
+It fits if you search on several boards and don't want to go through alert emails. The limits:
+
+- Your computer has to be on for the app to check for new jobs.
+- The AI only sees jobs the app already found. It can't start a new search.
+- It costs money after the 7-day trial, from $5 a month.
+
+To set it up, follow the guide for [Claude](/2026-12-30-connect-first-2-apply-to-claude) or [ChatGPT](/2026-12-30-connect-first-2-apply-to-chatgpt).
+
+## A prompt for a useful shortlist
+
+Attach your resume, fill in the brackets and delete the sources you don't use:
+
+```
+Look at the newest jobs from [my Job Alerts emails / Indeed / Dice / First 2 Apply].
+
+I'm looking for: [job titles]
+Location: [city, or remote from which country]
+Minimum salary: [amount]
+I don't want: [companies, industries, deal breakers]
+
+Read the full description of the 20 newest jobs. Then give me the 5 that fit my resume best, with:
+- the company, the job title and the link
+- why it fits, in one sentence
+- what I'm missing
+- when it was posted, or when it was found if the posting date is missing
+
+If you couldn't read a full description, say so.
+Don't guess salaries or dates. If fewer than 5 fit, show me fewer.
+```
+
+## Run it every day
+
+Both assistants can repeat a task on a schedule:
+
+- **Claude:** scheduled tasks need [a paid plan](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork). They can use your connectors, and they can run while your computer is off.
+- **ChatGPT:** scheduled tasks are [also open to eligible free accounts](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt), at most once a day. They can use supported apps, including Gmail.
+
+Run the prompt by hand a few times first, and fix it until you like the shortlist. After that, check now and then that the task really ran and that the jobs are new.
+
+## Check before you apply
+
+- **Open every link.** The job may be closed, or the AI may have got a detail wrong.
+- **Check the posting date.** A reposted job can look new.
+- **Apply yourself, and early.** The shortlist saves you reading time. Use that time to [apply to the good ones early](/2026-05-18-how-to-apply-to-jobs-before-everyone-else).
+
+## Which one should you pick?
+
+- **You want it free:** job alert emails.
+- **You mostly use Indeed:** the Indeed connector.
+- **You work in tech:** Dice, together with one of the others.
+- **You search on several boards:** First 2 Apply.
