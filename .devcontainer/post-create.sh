@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Named volumes are created root-owned; hand the Claude and Codex homes to the container user.
-sudo chown node:node /home/node/.claude /home/node/.codex
+# Named volumes are created root-owned; hand them to the container user.
+sudo chown node:node /home/node/.claude /home/node/.codex /home/node/.supabase
 
 # Node >= 25 no longer ships corepack, so install the pinned pnpm directly.
 PNPM_VERSION="$(node -p "require('./package.json').packageManager.split('@')[1]")"

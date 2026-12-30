@@ -13,6 +13,8 @@ services:
       - claude-home:/home/node/.claude
       # Same for Codex: sign-in, config.toml and sessions.
       - codex-home:/home/node/.codex
+      # Local Supabase: databases and downloaded services, so both survive rebuilds.
+      - supabase-home:/home/node/.supabase
     environment:
       NX_NO_CLOUD: "true"
       # Keeps .claude.json inside the volume too (by default it sits at ~/.claude.json).
@@ -22,7 +24,8 @@ services:
 
   # HTTPS reverse proxy, so the dev servers can be opened from the host on their local domains:
   #   https://local.first2apply.com (landing page), /blog (blog), https://app.local.first2apply.com
-  # A 502 means that app's dev server is not running.
+  #   https://api.local.first2apply.com (Supabase API), https://studio.local.first2apply.com (Supabase Studio)
+  # A 502 means that app's dev server, or Supabase, is not running.
   proxy:
     image: caddy:2-alpine
     restart: unless-stopped
@@ -53,6 +56,16 @@ configs:
         reverse_proxy workspace:3002
       }
 
+      api.local.first2apply.com {
+        tls internal
+        reverse_proxy workspace:54321
+      }
+
+      studio.local.first2apply.com {
+        tls internal
+        reverse_proxy workspace:54323
+      }
+
 volumes:
   caddy-data:
     name: first2apply-caddy-data
@@ -61,3 +74,5 @@ volumes:
     name: first2apply-claude-home
   codex-home:
     name: first2apply-codex-home
+  supabase-home:
+    name: first2apply-supabase-home
