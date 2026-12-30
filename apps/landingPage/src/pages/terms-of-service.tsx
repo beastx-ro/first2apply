@@ -1,4 +1,5 @@
 import { DefaultLayout } from '@/components/defaultLayout';
+import Link from 'next/link';
 
 export default function TermsOfService() {
   return (
@@ -7,8 +8,8 @@ export default function TermsOfService() {
         <h1 className="w-full text-balance text-3xl font-semibold sm:text-center sm:text-5xl">
           Terms and Conditions for using First 2 Apply
         </h1>
-        <h2 className="text-foreground/70 mt-2 text-sm font-medium sm:mt-4 sm:text-balance sm:text-center sm:tracking-wide lg:text-xl">
-          Last updated: 02.12.2024
+        <h2 className="mt-2 text-sm font-medium text-foreground/70 sm:mt-4 sm:text-balance sm:text-center sm:tracking-wide lg:text-xl">
+          Last updated: 30.12.2026
         </h2>
 
         <h3 className="mt-[10vh] text-lg font-medium lg:text-2xl">Introduction:</h3>
@@ -49,22 +50,19 @@ export default function TermsOfService() {
         <p>
           In addition to collecting user emails for account management, First 2 Apply securely stores your saved job
           search links and scraped jobs on our servers. This allows us to personalize and enhance your service
-          experience, including synchronizing your job feed if you reinstall the app on another device. This data is
-          strictly used for delivering relevant job alerts and ensuring a seamless user experience. We guarantee that
-          this information is never shared with third parties. We are dedicated to maintaining the confidentiality and
-          security of your personal information, ensuring transparency and respect for your privacy in all our data
-          handling practices.
+          experience, including synchronizing your job feed if you reinstall the app on another device. Our{' '}
+          <Link href="/privacy-policy" className="underline">
+            Privacy Policy
+          </Link>{' '}
+          explains what we collect, how we use it and which companies we share it with to run the service.
         </p>
 
         <h3 className="mt-[5vh] text-lg font-medium">Pricing and Payment:</h3>
         <p>
-          Current pricing details for First 2 Apply are available on our website. However, as the payment system is not
-          yet implemented, the app is free to use. Users are encouraged to take advantage of this introductory offer
-          while the service remains available at no cost. Stay updated with our website for future pricing structures
-          and payment options.Current pricing details for First 2 Apply are available on our website. Users can purchase
-          a subscription securely through our payment system, powered by Stripe. Subscriptions grant access to our full
-          range of services. Stay informed by checking our website for updates on pricing and any future changes to our
-          payment options.
+          Current pricing details for First 2 Apply are available on our website. Users can purchase a subscription
+          securely through our payment system, powered by Stripe. Subscriptions grant access to our full range of
+          services. Stay informed by checking our website for updates on pricing and any future changes to our payment
+          options.
         </p>
 
         <h3 className="mt-[5vh] text-lg font-medium">Service Availability:</h3>

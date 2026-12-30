@@ -5,8 +5,8 @@ export default function PrivacyPolicy() {
     <DefaultLayout>
       <section className="mx-auto my-[10vh] h-fit min-h-screen max-w-7xl px-6 md:px-10">
         <h1 className="w-full text-balance text-3xl font-semibold sm:text-center sm:text-5xl">Privacy Policy</h1>
-        <h2 className="text-foreground/70 mt-2 text-sm font-medium sm:mt-4 sm:text-balance sm:text-center sm:tracking-wide lg:text-xl">
-          Last updated: 06.02.2024
+        <h2 className="mt-2 text-sm font-medium text-foreground/70 sm:mt-4 sm:text-balance sm:text-center sm:tracking-wide lg:text-xl">
+          Last updated: 30.12.2026
         </h2>
 
         <h3 className="mt-[10vh] text-lg font-medium lg:text-2xl">Introduction:</h3>
@@ -21,29 +21,84 @@ export default function PrivacyPolicy() {
         </p>
 
         <h3 className="mt-[5vh] text-lg font-medium lg:text-2xl">Information Collection:</h3>
-        <p>
-          First 2 Apply collects minimal personal information to ensure the efficient operation of our service. This
-          includes your email address, necessary for account management and communication, and your saved job search
-          links, which allow us to tailor job alerts to your preferences. We collect this information directly from you
-          when you register and customize your profile. Our focus on essential data reflects our commitment to your
-          privacy and the streamlined nature of our service.
-        </p>
+        <p>We collect the information needed to run First 2 Apply:</p>
+        <ul className="list-disc pl-6">
+          <li>Account information: your email address, and your password in hashed form.</li>
+          <li>
+            Job search information: the job board searches you save, the jobs found by them, the status and labels you
+            give to jobs, and the notes you write.
+          </li>
+          <li>Matching preferences: the companies you block and the instructions you write for the AI job filter.</li>
+          <li>
+            Page content: when a job board page can&apos;t be read correctly, we may save a copy of that page to fix the
+            problem.
+          </li>
+          <li>
+            Subscription information: your plan, its end date and your Stripe customer number. Card details are entered
+            at Stripe and we never see them.
+          </li>
+          <li>
+            Usage and technical information: the actions you take in the desktop app, its version, your operating
+            system, a device identifier, and logs of requests and errors.
+          </li>
+          <li>Reviews and messages you send us.</li>
+        </ul>
 
         <h3 className="mt-[5vh] text-lg font-medium lg:text-2xl">Use of Information:</h3>
         <p>
-          The information collected by First 2 Apply is used to provide a personalized and efficient job alert service.
-          Your email address enables account management and communication about service-related matters. The job search
-          links you save allow us to tailor notifications to match your career interests precisely. Our use of your
-          information is solely focused on enhancing your experience with First 2 Apply, ensuring you receive the most
-          relevant job alerts quickly and efficiently.
+          We use this information to find jobs for you and keep them in sync between your devices, to filter jobs by
+          your preferences, to send job alerts and emails about your account and our product, to handle payments, to fix
+          problems, to understand how the app is used, and to measure our advertising. We do not sell your personal
+          information.
         </p>
 
         <h3 className="mt-[5vh] text-lg font-medium lg:text-2xl">Data Sharing and Disclosure:</h3>
+        <p>We share information with companies that help us run First 2 Apply, only for the purposes listed here:</p>
+        <ul className="list-disc pl-6">
+          <li>Supabase: account login, database and servers.</li>
+          <li>Vercel and Cloudflare: hosting and network traffic for our websites and services.</li>
+          <li>Stripe: payments.</li>
+          <li>MailerSend and MailerLite: job alerts, account emails and product emails.</li>
+          <li>
+            OpenRouter, and the AI model providers it uses: if you use the AI job filter, they receive your filter
+            instructions and the details of the job. If you use custom job pages, they receive the content of those
+            pages.
+          </li>
+          <li>
+            Amplitude: usage of the desktop app, including your account identifier, your email address, your matching
+            preferences and reviews you submit.
+          </li>
+          <li>Mezmo: logs, which can include your account identifier and email address.</li>
+          <li>
+            Google and Reddit: website analytics and advertising measurement, using cookies and similar technologies on
+            our website.
+          </li>
+        </ul>
         <p>
-          First 2 Apply values your privacy. We assure you that your personal information, including your email and
-          saved job search links, is not shared with or sold to third parties. Our commitment is to use your data solely
-          for improving and personalizing the service we provide to you, without compromising your privacy. Any
-          disclosure of personal information would only occur if legally required or explicitly permitted by you.
+          Some of these companies process data outside the European Union. We may also disclose information if the law
+          requires it.
+        </p>
+
+        <h3 className="mt-[5vh] text-lg font-medium lg:text-2xl">AI Apps You Connect:</h3>
+        <p>
+          You can connect AI apps, such as Claude, to your First 2 Apply account. This is optional, and an app gets
+          access only after you log in and approve it. A connected app can read your jobs, including their descriptions,
+          status and labels, and your saved searches, and it can see your email address. It cannot read your notes, and
+          it cannot change or delete anything in your account.
+        </p>
+        <p>
+          When you use a connected app, the information it requests is sent to the company that provides it and is
+          handled under that company&apos;s own privacy policy. We do not receive your conversations with the app, only
+          the requests it makes to us, such as the words to search for. We log which request was made and by which
+          account, but not its search words or results. To stop access, remove First 2 Apply from the app. You can also
+          ask us to revoke it at contact@first2apply.com.
+        </p>
+
+        <h3 className="mt-[5vh] text-lg font-medium lg:text-2xl">Data Retention:</h3>
+        <p>
+          We keep your account and job search information for as long as you have an account. You can ask us to delete
+          your account and its data at any time by writing to contact@first2apply.com. We may keep some records for
+          longer where the law requires it, such as invoices.
         </p>
 
         <h3 className="mt-[5vh] text-lg font-medium lg:text-2xl">Data Security:</h3>
