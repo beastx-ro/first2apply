@@ -5,8 +5,7 @@ export function ExplainerSection() {
 
       <p className="mt-2 w-fit max-w-[600px] sm:mt-6 md:mx-auto md:text-center lg:max-w-[800px]">
         Compatible with Windows, macOS, and Linux, <span className="font-medium">First 2 Apply</span> cuts your job
-        search time in half and increases application rate by 400%. No more manual searching for new posts - we deliver
-        them directly to you.
+        search time in half. No more manual searching for new posts - we deliver them directly to you.
       </p>
     </section>
   );

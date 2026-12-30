@@ -1,0 +1,20 @@
+# First 2 Apply
+
+> First 2 Apply is an open-source desktop app for Windows, macOS and Linux that checks job boards for you and sends an alert when it finds new jobs. It finds jobs, it does not apply to them for you.
+
+- Boards: LinkedIn, Indeed, Glassdoor, Dice, Built In, FlexJobs, Remote OK, We Work Remotely, Remotive, Remote.io, Robert Half, USAJOBS and Hiring Cafe
+- How often it checks: every hour by default, every 30 minutes at the fastest, while the computer is on and the app is running
+- Alerts: desktop notifications and email
+- Price: Basic $5 per month, Pro $20 per month when paid monthly, cheaper on longer billing periods. 7-day free trial, no credit card required
+- Pro adds an AI job filter, a company blacklist and, in beta, custom job pages such as company career pages
+
+## Product
+
+- [Homepage](https://first2apply.com/): overview, pricing and FAQ
+- [Download](https://first2apply.com/download): installers for Windows, macOS and Linux
+- [Changelog](https://first2apply.com/changelog): what changed in each release
+- [Source code](https://github.com/beastx-ro/first2apply): MIT licensed
+
+## Optional
+
+- [Blog](https://first2apply.com/blog): job search articles

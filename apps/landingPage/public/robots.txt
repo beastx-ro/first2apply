@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /terms-of-service
 Disallow: /privacy-policy
+
+Sitemap: https://first2apply.com/sitemap.xml
+Sitemap: https://first2apply.com/blog/sitemap.xml

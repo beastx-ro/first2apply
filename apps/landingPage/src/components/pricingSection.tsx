@@ -53,7 +53,7 @@ const pricingPlans: PricingPlan[] = [
     quarterly: { pricePerMonth: 3.75, total: 11.25, discount: 0.25, period: 3 },
     biannually: { pricePerMonth: 3.25, total: 19.5, discount: 0.35, period: 6 },
     yearly: { pricePerMonth: 2.5, total: 30, discount: 0.5, period: 12 },
-    benefits: ['Unlimited job site monitoring.', 'Instant new job alerts.', 'Application organization.'],
+    benefits: ['Up to 100 saved searches.', 'Alerts as often as every 30 minutes.', 'Application organization.'],
   },
   {
     name: 'Pro',
