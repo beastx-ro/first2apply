@@ -1,0 +1,35 @@
+name: Deploy MCP Proxy
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'apps/mcpProxy/**'
+      - '.github/workflows/mcp-proxy-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: Production
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+
+      # the worker has no dependencies, so there is nothing to install
+      - name: Deploy worker
+        working-directory: apps/mcpProxy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy
