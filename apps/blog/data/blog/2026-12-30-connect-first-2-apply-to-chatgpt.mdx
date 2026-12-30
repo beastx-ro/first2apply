@@ -1,0 +1,81 @@
+---
+title: 'How to Connect First 2 Apply to ChatGPT and Search Your Saved Jobs'
+date: '2026-12-30'
+tags: ['ai', 'chatgpt', 'job-search-hacks']
+draft: false
+summary: 'Add First 2 Apply to ChatGPT as a custom MCP server and ask questions about the jobs it found for you. Setup steps, example prompts, what ChatGPT can see, and how to disconnect.'
+---
+
+You can connect First 2 Apply to ChatGPT and ask about the jobs it already collected for you. ChatGPT can list them, read the full descriptions and help you pick the ones worth applying to.
+
+It is read-only. ChatGPT can look at your jobs, but it can't change them, delete them or apply to them.
+
+## What you need
+
+- A First 2 Apply account with an active trial or subscription. It's included in every plan.
+- At least one saved search in the [desktop app](https://first2apply.com/download), so there are jobs to look at.
+- A ChatGPT account that can add custom MCP servers. Your plan or workspace may not allow it.
+
+## Connect it to ChatGPT
+
+First 2 Apply isn't in ChatGPT's plugin directory, so you add it by its address. Do this in ChatGPT on the web:
+
+1. Open [ChatGPT plugins](https://chatgpt.com/plugins), click **+**, then **Add custom MCP server**.
+2. Enter `First 2 Apply` as the name and `Search and compare the jobs First 2 Apply found for me` as the description.
+3. Under **Connection**, enter this address:
+
+```
+https://mcp.first2apply.com
+```
+
+4. Choose **OAuth** as the authentication. You don't need a client ID or secret.
+5. Read the warning about custom servers, accept it and click **Create as a plugin**.
+6. Install the plugin. When the First 2 Apply page opens, log in with the same email and password you use in the desktop app.
+7. Check what ChatGPT will be able to see, then click **Connect**.
+
+To use it, start a new chat, type `@`, select First 2 Apply and ask your question.
+
+## Things to ask
+
+- "List my new jobs."
+- "Which of my new jobs are remote and show a salary?"
+- "Read my 10 latest new jobs and make a table with the required years of experience, the tech stack and the location rules."
+- "Here is my resume. Which of my 20 latest new jobs should I apply to first, and why?"
+- "Which jobs did I apply to, and what label does each one have?"
+- "Show me the jobs my filter hid and the reason for each one."
+
+A shortlist only helps if you act on it, so [apply to the good ones early](/2026-05-18-how-to-apply-to-jobs-before-everyone-else). If you also want to adapt your resume, see our [ChatGPT resume tailoring guide](/2025-11-28-chatgpt-resume-tailoring-guide).
+
+## What ChatGPT can and can't do
+
+It can:
+
+- List your new, applied, archived or filtered jobs, by keyword, saved search or label.
+- Read one job, including its full description.
+- Count your jobs by status.
+- List the job board searches you saved and when each one was last scanned.
+
+It can't:
+
+- Mark a job as applied, archive it or delete it. Use the desktop app or the [web app](/2026-03-14-track-job-applications-web-companion) for that.
+- Read your notes.
+- Start a scan or search the job boards. It only sees jobs that First 2 Apply already found.
+
+The keyword search looks at job titles and company names, not at the descriptions. To filter by something in the description, ask ChatGPT to read the jobs one by one, and keep the list short.
+
+## Your data
+
+ChatGPT can read your jobs and saved searches, and see your email address. When you ask about your jobs, the results are sent to ChatGPT and handled under OpenAI's terms. Our [privacy policy](https://first2apply.com/privacy-policy) covers our side.
+
+To disconnect, remove First 2 Apply from your [ChatGPT plugins](https://chatgpt.com/plugins).
+
+## Troubleshooting
+
+- **There is no "Add custom MCP server" option:** your ChatGPT plan or workspace may not allow custom servers. In a workspace, ask an admin.
+- **ChatGPT doesn't use First 2 Apply:** type `@` and select it before you ask.
+- **No jobs show up:** check that you logged in with the same email you use in the desktop app, and that the app has finished at least one scan.
+- **It says your subscription has expired:** the connection works only with an active trial or subscription.
+
+Do you use Claude too? See [how to connect First 2 Apply to Claude](/2026-12-30-connect-first-2-apply-to-claude).
+
+Still stuck? Email us at [contact@first2apply.com](mailto:contact@first2apply.com).

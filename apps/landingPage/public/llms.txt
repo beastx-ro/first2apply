@@ -15,6 +15,7 @@
 - [Download](https://first2apply.com/download): installers for Windows, macOS and Linux
 - [Changelog](https://first2apply.com/changelog): what changed in each release
 - [Connect to Claude](https://first2apply.com/blog/2026-12-30-connect-first-2-apply-to-claude): setup steps, example prompts and what Claude can see
+- [Connect to ChatGPT](https://first2apply.com/blog/2026-12-30-connect-first-2-apply-to-chatgpt): how to add it as a custom MCP server
 - [Source code](https://github.com/beastx-ro/first2apply): MIT licensed
 
 ## Optional
