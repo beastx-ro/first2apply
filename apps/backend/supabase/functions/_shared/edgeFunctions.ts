@@ -2,6 +2,7 @@ import { First2ApplyBackendEnv, parseEnv } from './env.ts';
 
 import { DbSchema, User } from '@first2apply/core';
 import { createClient } from '@supabase/supabasefork';
+import { decodeJwt } from 'jose';
 
 import { ILogger } from './logger.ts';
 
@@ -70,6 +71,13 @@ export async function getEdgeFunctionContext({
     const { data: userData, error: getUserError } = await supabaseClient.auth.getUser();
     if (getUserError) {
       throw new Error(getUserError.message);
+    }
+
+    // apps connected through OAuth (MCP clients) have their own role and can only use the mcp function
+    // getUser has already verified the token, so it's enough to decode it here
+    const { role } = decodeJwt(authHeader.replace(/^Bearer\s+/i, ''));
+    if (role !== 'authenticated') {
+      throw new Error('This endpoint is not available to connected apps');
     }
 
     user = {

@@ -6,6 +6,7 @@
     "jsr:@std/internal@^1.0.12": "1.0.12",
     "npm:@logdna/logger@2.6.11": "2.6.11",
     "npm:@supabase/supabase-js@2.48.1": "2.48.1",
+    "npm:jose@6.3.1": "6.3.1",
     "npm:mailersend@2.6.0": "2.6.0",
     "npm:openai@6.7.0": "6.7.0_zod@3.25.1",
     "npm:stripe@15.1.0": "15.1.0",
@@ -90,16 +91,10 @@
         "@supabase/storage-js"
       ]
     },
-    "@types/node@24.2.0": {
-      "integrity": "sha512-3xyG3pMCq3oYCNg7/ZP+E1ooTaGB4cG8JWRsqqOYQdbWNY4zbaV0Ennrd7stjiJEFZCaybcIgpTjJWHRfBSIDw==",
-      "dependencies": [
-        "undici-types@7.10.0"
-      ]
-    },
     "@types/node@24.9.1": {
       "integrity": "sha512-QoiaXANRkSXK6p0Duvt56W208du4P9Uye9hWLWgGMDTEoKPhuenzNcC4vGUmrNkiOKTlIrBoyNQYNpSwfEZXSg==",
       "dependencies": [
-        "undici-types@7.16.0"
+        "undici-types"
       ]
     },
     "@types/phoenix@1.6.6": {
@@ -108,7 +103,7 @@
     "@types/ws@8.18.1": {
       "integrity": "sha512-ThVF6DCVhA8kUGy+aazFQ4kXQ7E1Ty7A3ypFOe0IcJV8O/M511G99AW24irKrW56Wt44yG9+ij8FaqoBGkuBXg==",
       "dependencies": [
-        "@types/node@24.2.0"
+        "@types/node"
       ]
     },
     "agent-base@7.1.4": {
@@ -300,6 +295,9 @@
         "unfetch"
       ]
     },
+    "jose@6.3.1": {
+      "integrity": "sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg=="
+    },
     "json-stringify-safe@5.0.1": {
       "integrity": "sha512-ZClg6AaYvamvYEE82d3Iyd3vSSIjQ+odgjaTzRuO3s7toCdFKczob2i0zCh7JE8kWn17yvAWhUVxvqGwUalsRA=="
     },
@@ -405,7 +403,7 @@
     "stripe@15.1.0": {
       "integrity": "sha512-yMsP9VWsQKkmR14E7MhtFDYKCoYCnhG/tLtiMnNiSiVisDezU2OKJ2T9myufYKl922H85nvCgaczyBLovaJTVA==",
       "dependencies": [
-        "@types/node@24.9.1",
+        "@types/node",
         "qs"
       ]
     },
@@ -418,9 +416,6 @@
         "domino"
       ]
     },
-    "undici-types@7.10.0": {
-      "integrity": "sha512-t5Fy/nfn+14LuOc2KNYg75vZqClpAiqscVvMygNnlsHBFpSXdJaYtXMcdNLpl/Qvc3P2cB3s6lOV51nqsFq4ag=="
-    },
     "undici-types@7.16.0": {
       "integrity": "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw=="
     },
@@ -429,6 +424,7 @@
     },
     "uuid@9.0.1": {
       "integrity": "sha512-b+1eJOlsR9K8HJpow9Ok3fiWOWSIcIzXodvv0rQjVoOVNpWMpxf1wZNpt4y9h10odCNrqnYp1OBzRktckBe3sA==",
+      "deprecated": true,
       "bin": true
     },
     "web-streams-polyfill@3.3.3": {
@@ -515,6 +511,7 @@
       "jsr:@std/assert@*",
       "npm:@logdna/logger@2.6.11",
       "npm:@supabase/supabase-js@2.48.1",
+      "npm:jose@6.3.1",
       "npm:mailersend@2.6.0",
       "npm:openai@6.7.0",
       "npm:stripe@15.1.0",

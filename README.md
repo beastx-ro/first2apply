@@ -8,7 +8,7 @@ Watch demo [video](https://www.youtube.com/watch?v=9-OYPBhwYG8).
 - [Node.js](https://nodejs.org/) (v20+ recommended)
 - [pnpm](https://pnpm.io/) (v10+ recommended)
 - [Supabase CLI](https://supabase.com/docs/guides/cli)
-- [Docker](https://www.docker.com/) (required for local Supabase)
+- [Docker](https://www.docker.com/) (optional for local Supabase on Linux and Apple silicon)
 
 ## Project Structure
 
@@ -46,7 +46,8 @@ This will start all services defined in `docker-compose.yml` in detached mode.
 
 Create `.env` files in the application directories by copying the examples:
 
-- **Backend:** `apps/backend/.env` (copy from `.env.example` if available, or set up Supabase env vars)
+- **Backend:** `apps/backend/supabase/functions/.env` (copy from `.env.example` in the same folder)
+- **Webapp:** `apps/webapp/.env.development.local`, with `SUPABASE_URL='http://127.0.0.1:54321'` and `SUPABASE_ANON_KEY` set to the `PUBLISHABLE_KEY` from `pnpm supabase status --env` (run it in `apps/backend`)
 - **Desktop Probe:** `apps/desktopProbe/.env` (copy from `apps/desktopProbe/.env.example`)
 
 ### 4. Supabase Setup
@@ -63,7 +64,7 @@ Initialize and start Supabase locally (only needs to be run once):
 pnpm supabase start
 ```
 
-You should now be able to visit the Supabase dashboard at http://localhost:54323/.
+You should now be able to visit the Supabase dashboard at https://studio.local.first2apply.com (dev container) or http://localhost:54323/.
 
 **Import Data:**
 Import the [sites_rows.csv](./apps/backend/supabase/sites_rows.csv) file into the `sites` table in the Supabase dashboard.
@@ -71,8 +72,10 @@ Import the [sites_rows.csv](./apps/backend/supabase/sites_rows.csv) file into th
 **Run Edge Functions:**
 
 ```bash
-pnpm supabase functions serve
+pnpm dev
 ```
+
+This starts Supabase if it isn't running, then shows the logs of the functions. Supabase keeps running after you stop it, use `pnpm stop` for that.
 
 ### 5. Run Applications
 
@@ -84,7 +87,7 @@ You can use `nx` to run applications from the root directory.
 pnpm dev
 ```
 
-> Note: `pnpm dev` runs the `dev` script for all apps. For the desktop app, use the specific command below.
+> Note: `pnpm dev` runs the `dev` script for all apps, including local Supabase. For the desktop app, use the specific command below.
 
 **Desktop Probe:**
 
@@ -115,6 +118,7 @@ Update the version in `apps/desktopProbe/package.json` and the `.appx` manifest.
 
 **MacOS:**
 Run the package command:
+
 ```bash
 pnpm nx run first2apply-desktop:package
 # or from the folder
@@ -123,6 +127,7 @@ cd apps/desktopProbe && npm run package
 
 **Windows:**
 Build the AppX bundle:
+
 ```bash
 pnpm nx run first2apply-desktop:make
 # or from the folder
@@ -137,4 +142,5 @@ pnpm run publish
 ```
 
 ### Linux
+
 Manual upload of `.deb` file to S3 and update of `RELEASES.json` is required.

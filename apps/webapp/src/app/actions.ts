@@ -6,6 +6,8 @@ import { F2aSupabaseApi } from '@first2apply/ui';
 import { redirect } from 'next/navigation';
 
 export async function login(formData: FormData) {
+  const authorizationId = formData.get('authorizationId') as string | null;
+
   try {
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
@@ -15,6 +17,9 @@ export async function login(formData: FormData) {
   } catch (error) {
     return { error: getExceptionMessage(error, true) };
   }
+
+  // go back to connecting the app that sent the user here
+  if (authorizationId) redirect(`/oauth/consent?${new URLSearchParams({ authorization_id: authorizationId })}`);
 
   redirect('/jobs/list/new');
 }

@@ -27,17 +27,17 @@ export async function updateSession(request: NextRequest) {
   const isAuthPage = request.nextUrl.pathname === '/';
   const isAuthCallback = request.nextUrl.pathname.startsWith('/auth/');
 
-  // Unauthenticated → redirect to login
+  // Unauthenticated → redirect to login (keeps the authorization_id when connecting an OAuth client)
   if (!user && !isAuthPage && !isAuthCallback) {
     const url = request.nextUrl.clone();
     url.pathname = '/';
     return NextResponse.redirect(url);
   }
 
-  // Already logged in on login page → redirect to jobs
+  // Already logged in on login page → redirect to jobs, or back to connecting an OAuth client
   if (user && isAuthPage) {
     const url = request.nextUrl.clone();
-    url.pathname = '/jobs/list/new';
+    url.pathname = url.searchParams.has('authorization_id') ? '/oauth/consent' : '/jobs/list/new';
     return NextResponse.redirect(url);
   }
 

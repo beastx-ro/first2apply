@@ -1,0 +1,13 @@
+{
+  "nodeModules": "auto",
+  "imports": {
+    "@first2apply/core": "../../../../../libraries/core/src/index.deno.ts",
+    "npm:@logdna/logger": "npm:@logdna/logger@2.6.11",
+    "@modelcontextprotocol/server": "npm:@modelcontextprotocol/server@2.6.0",
+    "@supabase/middleware": "npm:@supabase/middleware@1.0.0",
+    "@supabase/server": "npm:@supabase/server@1.10.0",
+    "@supabase/supabasefork": "npm:@supabase/supabase-js@2.121.0",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.121.0",
+    "zod": "npm:zod@4.6.7"
+  }
+}
