@@ -36,7 +36,7 @@ const filterSchema = {
   labels: z.array(z.enum(JOB_LABELS)).optional().describe('Only jobs with at least one of these labels'),
 };
 
-const READ_ONLY = { readOnlyHint: true, openWorldHint: false };
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
 
 /**
  * Build the MCP server for a single request.
@@ -94,7 +94,7 @@ export function createF2aMcpServer({
           .optional()
           .describe('next_cursor from the previous page'),
       }),
-      annotations: READ_ONLY,
+      annotations: { title: 'Search jobs', ...READ_ONLY },
     },
     ({ status, search, link_ids, labels, limit, cursor }) =>
       runTool('search_jobs', async () => {
@@ -128,7 +128,7 @@ export function createF2aMcpServer({
       title: 'Get job',
       description: 'Get all the details of one job, including its full description.',
       inputSchema: z.object({ job_id: z.number().int().describe('id from search_jobs') }),
-      annotations: READ_ONLY,
+      annotations: { title: 'Get job', ...READ_ONLY },
     },
     ({ job_id }) =>
       runTool('get_job', async () => {
@@ -150,7 +150,7 @@ export function createF2aMcpServer({
       title: 'Count jobs',
       description: 'Count the jobs collected for the user, grouped by status.',
       inputSchema: z.object(filterSchema),
-      annotations: READ_ONLY,
+      annotations: { title: 'Count jobs', ...READ_ONLY },
     },
     ({ search, link_ids, labels }) =>
       runTool('count_jobs', async () => {
@@ -173,7 +173,7 @@ export function createF2aMcpServer({
       title: 'List saved searches',
       description: 'List the job board searches the user has saved. First 2 Apply scans these to find new jobs.',
       inputSchema: z.object({}),
-      annotations: READ_ONLY,
+      annotations: { title: 'List saved searches', ...READ_ONLY },
     },
     () =>
       runTool('list_links', async () => {
