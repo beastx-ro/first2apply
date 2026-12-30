@@ -6,7 +6,7 @@ draft: false
 summary: 'Connect First 2 Apply to Claude and ask questions about the jobs it found for you. Setup steps, example prompts, what Claude can see, and how to disconnect.'
 ---
 
-First 2 Apply now has an MCP server. Connect it to Claude, and Claude can search the jobs First 2 Apply already collected for you, read the full descriptions and compare them.
+First 2 Apply is now in Claude's connector directory. Connect it, and Claude can search the jobs First 2 Apply already collected for you, read the full descriptions and compare them.
 
 It is read-only. Claude can look at your jobs, but it can't change them, delete them or apply to them.
 
@@ -14,25 +14,26 @@ It is read-only. Claude can look at your jobs, but it can't change them, delete 
 
 - A First 2 Apply account with an active trial or subscription. It's included in every plan.
 - At least one saved search in the [desktop app](https://first2apply.com/download), so there are jobs to look at.
-- A Claude account. Claude's free plan is limited to one custom connector.
+- A Claude account.
 
 ## Connect it to Claude
 
-1. In Claude, open the [connectors page](https://claude.ai/customize/connectors).
-2. Click **+ Add**, then **Add custom connector**.
-3. Paste this address and add the connector:
-
-```
-https://mcp.first2apply.com
-```
-
-4. Click **Connect**. A First 2 Apply page opens in your browser.
-5. Log in with the same email and password you use in the desktop app.
-6. Check what Claude will be able to see, then click **Connect**.
+1. Open [First 2 Apply in the Claude directory](https://claude.ai/directory/connectors/first-2-apply) and log in to Claude if it asks you to.
+2. Click **Add** if you see it, then **Connect**. A First 2 Apply page opens in your browser.
+3. Log in with the same email and password you use in the desktop app.
+4. Check what Claude will be able to see, then click **Connect**.
 
 On Claude Team and Enterprise plans, an owner has to add the connector for the organization first. After that, each person connects their own First 2 Apply account.
 
 If Claude doesn't use the connector in a chat, click the **+** button next to the message box, open **Connectors** and check that First 2 Apply is turned on.
+
+### Using another MCP client?
+
+First 2 Apply is a standard remote MCP server with OAuth login. In a client that supports both, add this address:
+
+```
+https://mcp.first2apply.com
+```
 
 ## Things to ask
 
@@ -74,6 +75,6 @@ Open the [connectors page](https://claude.ai/customize/connectors) in Claude, se
 
 - **No jobs show up:** check that you logged in with the same email you use in the desktop app, and that the app has finished at least one scan.
 - **Claude says your subscription has expired:** the connector works only with an active trial or subscription.
-- **The connection stopped working:** remove the connector from Claude and add it again.
+- **The connection stopped working:** disconnect First 2 Apply in Claude and connect it again.
 
 Still stuck? Email us at [contact@first2apply.com](mailto:contact@first2apply.com).

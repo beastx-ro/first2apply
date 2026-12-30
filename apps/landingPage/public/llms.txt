@@ -7,12 +7,14 @@
 - Alerts: desktop notifications and email
 - Price: Basic $5 per month, Pro $20 per month when paid monthly, cheaper on longer billing periods. 7-day free trial, no credit card required
 - Pro adds an AI job filter, a company blacklist and, in beta, custom job pages such as company career pages
+- Works with Claude: a read-only connector, included in every plan, lets Claude search and compare the jobs the app found. MCP server: https://mcp.first2apply.com
 
 ## Product
 
 - [Homepage](https://first2apply.com/): overview, pricing and FAQ
 - [Download](https://first2apply.com/download): installers for Windows, macOS and Linux
 - [Changelog](https://first2apply.com/changelog): what changed in each release
+- [Connect to Claude](https://first2apply.com/blog/2026-12-30-connect-first-2-apply-to-claude): setup steps, example prompts and what Claude can see
 - [Source code](https://github.com/beastx-ro/first2apply): MIT licensed
 
 ## Optional
