@@ -1,0 +1,79 @@
+---
+title: 'How to Connect First 2 Apply to Claude and Search Your Saved Jobs'
+date: '2026-12-30'
+tags: ['ai', 'launch', 'job-search-hacks']
+draft: false
+summary: 'Connect First 2 Apply to Claude and ask questions about the jobs it found for you. Setup steps, example prompts, what Claude can see, and how to disconnect.'
+---
+
+First 2 Apply now has an MCP server. Connect it to Claude, and Claude can search the jobs First 2 Apply already collected for you, read the full descriptions and compare them.
+
+It is read-only. Claude can look at your jobs, but it can't change them, delete them or apply to them.
+
+## What you need
+
+- A First 2 Apply account with an active trial or subscription. It's included in every plan.
+- At least one saved search in the [desktop app](https://first2apply.com/download), so there are jobs to look at.
+- A Claude account. Claude's free plan is limited to one custom connector.
+
+## Connect it to Claude
+
+1. In Claude, open the [connectors page](https://claude.ai/customize/connectors).
+2. Click **+ Add**, then **Add custom connector**.
+3. Paste this address and add the connector:
+
+```
+https://mcp.first2apply.com
+```
+
+4. Click **Connect**. A First 2 Apply page opens in your browser.
+5. Log in with the same email and password you use in the desktop app.
+6. Check what Claude will be able to see, then click **Connect**.
+
+On Claude Team and Enterprise plans, an owner has to add the connector for the organization first. After that, each person connects their own First 2 Apply account.
+
+If Claude doesn't use the connector in a chat, click the **+** button next to the message box, open **Connectors** and check that First 2 Apply is turned on.
+
+## Things to ask
+
+- "How many new jobs do I have in First 2 Apply?"
+- "Show me my new jobs with React in the title."
+- "Read the descriptions of my 10 latest new jobs and tell me which ones allow working from Germany."
+- "Which companies did I apply to, and which of those jobs are labeled as interviewing?"
+- "Look at the jobs that were filtered out. Is my filter hiding anything good?"
+- "Here is my resume. Which of my 20 latest new jobs fit it best, and what am I missing for each one?"
+
+Speed still matters, so ask Claude for a shortlist, then [apply to the good ones early](/2026-05-18-how-to-apply-to-jobs-before-everyone-else).
+
+## What Claude can do
+
+| Tool                | What it does                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| Search jobs         | Lists your new, applied, archived or filtered jobs, by keyword, saved search or label |
+| Get job             | Reads one job, including its full description                                         |
+| Count jobs          | Counts your jobs by status                                                            |
+| List saved searches | Lists the job board searches you saved and when each one was last scanned             |
+
+The search looks at job titles and company names, not at the descriptions. To filter by something in the description, ask Claude to read the jobs one by one, and keep the list short.
+
+## What Claude can't do
+
+- Mark a job as applied, archive it or delete it. Use the desktop app or the [web app](/2026-03-14-track-job-applications-web-companion) for that.
+- Read your notes.
+- Start a scan or search the job boards. It only sees jobs that First 2 Apply already found.
+
+## Your data
+
+Claude can read your jobs and saved searches, and see your email address. When you ask about your jobs, the results are sent to Claude and handled under Anthropic's terms. Our [privacy policy](https://first2apply.com/privacy-policy) covers our side.
+
+## Disconnect
+
+Open the [connectors page](https://claude.ai/customize/connectors) in Claude, select First 2 Apply, open its three-dot menu and choose **Remove**.
+
+## Troubleshooting
+
+- **No jobs show up:** check that you logged in with the same email you use in the desktop app, and that the app has finished at least one scan.
+- **Claude says your subscription has expired:** the connector works only with an active trial or subscription.
+- **The connection stopped working:** remove the connector from Claude and add it again.
+
+Still stuck? Email us at [contact@first2apply.com](mailto:contact@first2apply.com).
