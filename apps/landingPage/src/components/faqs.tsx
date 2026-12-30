@@ -53,6 +53,25 @@ export function Faqs() {
           </AccordionContent>
         </AccordionItem>
 
+        <AccordionItem value="item-ai-assistants" className="sm:py-2">
+          <AccordionTrigger className="hover:text-primary text-left text-lg font-normal hover:no-underline">
+            Can I use it with Claude or ChatGPT?
+          </AccordionTrigger>
+          <AccordionContent forceMount className="text-base font-light">
+            Yes, it&apos;s included in every plan. Connect your account and ask things like &quot;Which of my new jobs
+            fit my resume best?&quot;. The assistant can read the jobs the app found for you, but it can&apos;t change
+            them or apply to them. See how to connect{' '}
+            <a href="/blog/2026-12-30-connect-first-2-apply-to-claude" className="underline">
+              Claude
+            </a>{' '}
+            or{' '}
+            <a href="/blog/2026-12-30-connect-first-2-apply-to-chatgpt" className="underline">
+              ChatGPT
+            </a>
+            .
+          </AccordionContent>
+        </AccordionItem>
+
         <AccordionItem value="item-2" className="sm:py-2">
           <AccordionTrigger className="hover:text-primary text-left text-lg font-normal hover:no-underline">
             Does the app automatically apply to jobs for me?

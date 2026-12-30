@@ -3,6 +3,14 @@
 First 2 Apply (https://first2apply.com/) is an open-source job board aggregator that centralizes listings from platforms like LinkedIn, Indeed, Dice, and more, helping job seekers find opportunities faster.
 Watch demo [video](https://www.youtube.com/watch?v=9-OYPBhwYG8).
 
+## Use it with Claude or ChatGPT
+
+First 2 Apply has a read-only MCP server, so an AI assistant can search, read and compare the jobs the app found for you. It needs an account with an active trial or subscription.
+
+- **Claude:** add it from the [connector directory](https://claude.ai/directory/connectors/first-2-apply) ([guide](https://first2apply.com/blog/2026-12-30-connect-first-2-apply-to-claude))
+- **ChatGPT:** add it as a custom MCP server ([guide](https://first2apply.com/blog/2026-12-30-connect-first-2-apply-to-chatgpt))
+- **Other MCP clients with OAuth:** `https://mcp.first2apply.com`
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) (v20+ recommended)
