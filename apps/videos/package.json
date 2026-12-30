@@ -5,6 +5,7 @@
   "description": "Short marketing videos, rendered with Remotion",
   "scripts": {
     "studio": "remotion studio",
+    "voice": "node scripts/voice.mjs",
     "preview": "node scripts/render.mjs --preview",
     "render": "node scripts/render.mjs",
     "typecheck": "tsc --noEmit",
@@ -13,7 +14,10 @@
   "license": "MIT",
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@huggingface/transformers": "3.8.1",
     "@remotion/cli": "4.0.552",
+    "esbuild": "0.25.2",
+    "kokoro-js": "1.2.1",
     "remotion": "4.0.552"
   }
 }

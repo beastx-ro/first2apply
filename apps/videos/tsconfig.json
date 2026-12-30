@@ -4,6 +4,7 @@
     "rootDir": "./src",
     "baseUrl": ".",
     "jsx": "react-jsx",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "moduleResolution": "bundler",
     "noEmit": true
   },

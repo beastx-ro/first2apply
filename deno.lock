@@ -89,6 +89,7 @@
         "npm:nodemon@^3.1.11",
         "npm:nx@16.3.2",
         "npm:pino-pretty@^11.3.0",
+        "npm:playwright@^1.65.2",
         "npm:postcss-loader@^7.3.4",
         "npm:postcss@^8.5.6",
         "npm:prettier-plugin-tailwindcss@~0.7.2",
@@ -195,6 +196,18 @@
             "npm:@next/third-parties@14.2.0-canary.34",
             "npm:embla-carousel-autoplay@^8.5.2",
             "npm:embla-carousel-react@^8.5.2"
+          ]
+        }
+      },
+      "apps/videos": {
+        "packageJson": {
+          "dependencies": [
+            "npm:@fontsource-variable/bricolage-grotesque@^6.0.2",
+            "npm:@huggingface/transformers@3.8.1",
+            "npm:@remotion/cli@4.0.552",
+            "npm:esbuild@0.25.2",
+            "npm:kokoro-js@1.2.1",
+            "npm:remotion@4.0.552"
           ]
         }
       },

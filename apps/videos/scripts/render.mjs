@@ -1,9 +1,12 @@
+// Both commands make the voice first, if the text changed.
 // pnpm preview <video-id> ...   makes out/<id>-sheet.png, a quick look at the layout
 // pnpm render <video-id> ...    also renders out/<id>.mp4 and checks the file
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+
+import { makeVoices } from './voice.mjs';
 
 const previewOnly = process.argv.includes('--preview');
 const ids = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
@@ -62,6 +65,7 @@ async function check(file) {
 
 const browser = findBrowser();
 mkdirSync('out', { recursive: true });
+await makeVoices(ids);
 await remotion('bundle', '--out-dir=out/bundle');
 
 await Promise.all(

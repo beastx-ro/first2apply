@@ -1,17 +1,21 @@
 import { ComponentType } from 'react';
 
-import { Video } from '../lib/types';
+import { FormatProps, Video } from '../lib/types';
 import { Sankey, getSankeyDuration } from './Sankey';
+import { Talk, getTalkDuration } from './Talk';
 
 type Format<T extends Video> = {
-  component: ComponentType<{ video: T }>;
+  component: ComponentType<FormatProps<T>>;
   /** Length of the video, in frames. */
-  getDuration: (video: T) => number;
+  getDuration: (props: FormatProps<T>) => number;
+};
+
+const formats: { [F in Video['format']]: Format<Extract<Video, { format: F }>> } = {
+  sankey: { component: Sankey, getDuration: getSankeyDuration },
+  talk: { component: Talk, getDuration: getTalkDuration },
 };
 
 /**
- * How to draw each format. Add new formats here.
+ * How to draw a video. Add new formats to the list above.
  */
-export const formats: { [F in Video['format']]: Format<Extract<Video, { format: F }>> } = {
-  sankey: { component: Sankey, getDuration: getSankeyDuration },
-};
+export const getFormat = (video: Video) => formats[video.format] as unknown as Format<Video>;

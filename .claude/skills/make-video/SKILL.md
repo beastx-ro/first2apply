@@ -19,6 +19,11 @@ Turn an idea into a rendered video and Buffer drafts. Video or idea: `$ARGUMENTS
 
 - Add `apps/videos/src/content/<name>.ts` and list it in `src/content/index.ts`. Copy the closest existing one.
 - Include post text for TikTok, Instagram and LinkedIn in `captions`.
+- Text for the voice (`say`, `lines`):
+  - Short sentences, one idea per line. The voice sets the pace: each line's part of the video appears when it starts.
+  - Write numbers as `[14](fourteen)`: the subtitles show 14, the voice says fourteen.
+  - If the voice gets a word wrong, add it to `PRONUNCIATION` in `scripts/voice.mjs`.
+- Use the `Subtitles` component unless the spoken text is already on screen, like in the chart.
 - If no format in `src/formats` fits, add one: a type in `src/lib/types.ts`, a component, and an entry in `src/formats/index.ts`. Keep all text inside `SAFE` from `src/lib/layout.ts`.
 
 ## 3. Render and check
@@ -26,10 +31,11 @@ Turn an idea into a rendered video and Buffer drafts. Video or idea: `$ARGUMENTS
 From `apps/videos`:
 
 - `pnpm preview <id>` makes `out/<id>-sheet.png` in a few seconds. Look at it. The tinted areas get covered by the apps, so there should be no text there. Check for overlaps, cut-off text and typos.
+- Both commands make the voice first when the text changed. `pnpm voice <id>` makes only the voice.
 - `pnpm render <id>` makes `out/<id>.mp4` and checks size, length, codec and audio.
 - `pnpm typecheck` and `pnpm prettier`.
 
-You can't hear the sound, so ask the user to check it.
+You can't hear the sound, so ask the user to check the voice and the effects.
 
 ## 4. Buffer drafts
 
@@ -40,6 +46,7 @@ Use the Buffer MCP tools:
 3. One `create_post` per channel, with `saveToDraft: true` and that platform's caption:
    - Instagram needs `metadata.instagram: { type: 'reel', shouldShareToFeed: true }`.
    - TikTok: set `isBrandOrganic: true` when the video promotes f2a.
+   - The voice is AI-generated, so turn on the AI label (`isAiGenerated`) where the platform has one.
    - Set `thumbnailOffset` to a moment that works as a cover.
 
 Tell the user the drafts are ready and wait for their approval.

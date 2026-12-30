@@ -2,12 +2,10 @@ import { useId } from 'react';
 
 import { AbsoluteFill, Easing, Html5Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 
+import { Narration } from '../components/Narration';
 import { COLORS, FLOW_COLORS, FONT, HEIGHT, SAFE, WIDTH, seconds } from '../lib/layout';
-import { SankeyVideo } from '../lib/types';
-
-const INTRO = seconds(1.3);
-const PUNCHLINE_HOLD = seconds(2.4);
-const FOOTER_HOLD = seconds(1.8);
+import { FormatProps, SankeyVideo, VoiceLine } from '../lib/types';
+import { getLineStarts, msToFrames } from '../lib/voice';
 
 const CHART_TOP = 500;
 const CHART_BOTTOM = 1300;
@@ -20,12 +18,31 @@ const MIN_NODE_HEIGHT = 8;
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
-const getFlowStart = (video: SankeyVideo, index: number) =>
-  INTRO + video.flows.slice(0, index).reduce((sum, flow) => sum + seconds(flow.hold), 0);
+/** Spoken lines before the first flow: the title and the total. */
+const LINES_BEFORE_FLOWS = 2;
 
-const getPunchlineStart = (video: SankeyVideo) => getFlowStart(video, video.flows.length);
+/**
+ * The voice sets the pace: every part of the chart appears when its line starts.
+ */
+function getTimeline(video: SankeyVideo, voice: VoiceLine[]) {
+  const punchlineIndex = LINES_BEFORE_FLOWS + video.flows.length;
+  const starts = getLineStarts(voice, (index) => {
+    if (index === 0) return 100;
+    return index === punchlineIndex ? 700 : 300;
+  });
+  const punchlineEnd = starts[punchlineIndex] + msToFrames(voice[punchlineIndex].durationMs);
 
-export const getSankeyDuration = (video: SankeyVideo) => getPunchlineStart(video) + PUNCHLINE_HOLD + FOOTER_HOLD;
+  return {
+    starts,
+    sourceStart: starts[1],
+    flowStarts: starts.slice(LINES_BEFORE_FLOWS, punchlineIndex),
+    punchlineStart: starts[punchlineIndex],
+    punchlineEnd,
+    end: punchlineEnd + seconds(2),
+  };
+}
+
+export const getSankeyDuration = ({ video, voice }: FormatProps<SankeyVideo>) => getTimeline(video, voice).end;
 
 /**
  * Work out where every flow starts and ends. Heights are proportional to the values,
@@ -55,14 +72,15 @@ function layoutFlows(video: SankeyVideo) {
 /**
  * Animated Sankey diagram: one source splits into flows, one at a time, then a punchline.
  */
-export function Sankey({ video }: { video: SankeyVideo }) {
+export function Sankey({ video, voice }: FormatProps<SankeyVideo>) {
   const frame = useCurrentFrame();
   const clipId = useId().replace(/[^a-zA-Z0-9]/g, '');
   const { total, sourceTop, sourceHeight, flows } = layoutFlows(video);
-  const punchlineStart = getPunchlineStart(video);
-  const footerStart = punchlineStart + PUNCHLINE_HOLD;
+  const { starts, sourceStart, flowStarts, punchlineStart, punchlineEnd } = getTimeline(video, voice);
+  const footerStart = punchlineEnd + 6;
+  const current = flowStarts.findLastIndex((start) => frame >= start);
 
-  const intro = interpolate(frame, [-seconds(0.4), seconds(0.9)], [0, 1], {
+  const intro = interpolate(frame, [sourceStart - seconds(1.4), sourceStart + seconds(0.7)], [0, 1], {
     ...clamp,
     easing: Easing.out(Easing.cubic),
   });
@@ -88,7 +106,7 @@ export function Sankey({ video }: { video: SankeyVideo }) {
 
       <svg width={WIDTH} height={HEIGHT} style={{ position: 'absolute' }}>
         {flows.map((flow) => {
-          const start = getFlowStart(video, flow.index);
+          const start = flowStarts[flow.index];
           const progress = interpolate(frame, [start, start + 16], [0, 1], {
             ...clamp,
             easing: Easing.inOut(Easing.cubic),
@@ -114,7 +132,7 @@ export function Sankey({ video }: { video: SankeyVideo }) {
                     'Z',
                   ].join(' ')}
                   fill={color}
-                  opacity={isLast ? 0.9 : 0.5}
+                  opacity={isLast ? 0.9 : flow.index === current ? 0.7 : 0.4}
                 />
                 <rect x={NODE.x} y={flow.nodeY} width={NODE.width} height={flow.height} fill={color} />
               </g>
@@ -149,8 +167,10 @@ export function Sankey({ video }: { video: SankeyVideo }) {
       </div>
 
       {flows.map((flow) => {
-        const start = getFlowStart(video, flow.index) + 9;
+        const start = flowStarts[flow.index] + 5;
         const isLast = flow.index === flows.length - 1;
+        const next = flowStarts[flow.index + 1] ?? punchlineStart;
+        const emphasis = interpolate(frame, [next, next + 8], [1, 0.45], clamp);
         const visible = interpolate(frame, [start, start + 7], [0, 1], clamp);
 
         return (
@@ -162,7 +182,7 @@ export function Sankey({ video }: { video: SankeyVideo }) {
               top: flow.nodeY + flow.height / 2,
               width: SAFE.right - LABEL_X,
               transform: `translate(${(1 - visible) * -18}px, -50%)`,
-              opacity: visible * (isLast ? 1 : dimmed),
+              opacity: visible * (isLast ? 1 : dimmed * emphasis),
               display: 'flex',
               alignItems: 'center',
             }}
@@ -220,13 +240,14 @@ export function Sankey({ video }: { video: SankeyVideo }) {
       </div>
 
       {flows.map((flow) => (
-        <Sequence key={flow.index} from={getFlowStart(video, flow.index)} durationInFrames={seconds(0.5)}>
-          <Html5Audio src={staticFile(`sfx/pop-${Math.min(flow.index, 5)}.wav`)} />
+        <Sequence key={flow.index} from={flowStarts[flow.index]} durationInFrames={seconds(0.5)}>
+          <Html5Audio volume={0.3} src={staticFile(`sfx/pop-${Math.min(flow.index, 5)}.wav`)} />
         </Sequence>
       ))}
-      <Sequence from={punchlineStart} durationInFrames={seconds(1.4)}>
-        <Html5Audio src={staticFile('sfx/womp.wav')} />
+      <Sequence from={punchlineEnd} durationInFrames={seconds(1.4)}>
+        <Html5Audio volume={0.7} src={staticFile('sfx/womp.wav')} />
       </Sequence>
+      <Narration voice={voice} starts={starts} />
     </AbsoluteFill>
   );
 }

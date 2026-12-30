@@ -1,8 +1,8 @@
 import { AbsoluteFill, Freeze } from 'remotion';
 
-import { formats } from '../formats';
+import { getFormat } from '../formats';
 import { HEIGHT, SAFE, WIDTH } from './layout';
-import { Video } from './types';
+import { FormatProps, Video } from './types';
 
 export const SHEET_COLUMNS = 4;
 export const SHEET_ROWS = 2;
@@ -14,9 +14,9 @@ const COVERED = 'rgba(255, 0, 80, 0.14)';
  * Eight frames of a video on one image. The tinted areas are roughly what TikTok and Instagram
  * cover with their own buttons and captions, so no text should be there.
  */
-export function ReviewSheet({ video }: { video: Video }) {
-  const { component: Component, getDuration } = formats[video.format];
-  const duration = getDuration(video);
+export function ReviewSheet({ video, voice }: FormatProps<Video>) {
+  const { component: Component, getDuration } = getFormat(video);
+  const duration = getDuration({ video, voice });
   const count = SHEET_COLUMNS * SHEET_ROWS;
 
   return (
@@ -36,7 +36,7 @@ export function ReviewSheet({ video }: { video: Video }) {
           }}
         >
           <Freeze frame={Math.round((index / (count - 1)) * (duration - 1))}>
-            <Component video={video} />
+            <Component video={video} voice={voice} />
           </Freeze>
           <div style={{ position: 'absolute', inset: `0 0 ${HEIGHT - SAFE.top}px 0`, background: COVERED }} />
           <div style={{ position: 'absolute', inset: `${SAFE.bottom}px 0 0 0`, background: COVERED }} />
