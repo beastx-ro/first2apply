@@ -1,0 +1,13 @@
+{
+  "name": "@first2apply/mcp-proxy",
+  "version": "0.0.0",
+  "private": true,
+  "description": "",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "deploy": "npx wrangler deploy",
+    "prettier": "npx prettier --check \"src/**/*.ts\""
+  },
+  "author": "BeastX Industries",
+  "license": "MIT"
+}

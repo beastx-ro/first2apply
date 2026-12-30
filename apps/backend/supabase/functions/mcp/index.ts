@@ -26,8 +26,13 @@ const MCP_CORS_HEADERS = {
 };
 
 /**
+ * The address MCP clients connect to, a proxy in front of this function (see apps/mcpProxy).
+ */
+const MCP_PUBLIC_URL = Deno.env.get('MCP_PUBLIC_URL');
+
+/**
  * Only set locally, because the local gateway hides the address of the reverse proxy.
- * In production the urls come from the request.
+ * In production it comes from the request.
  */
 const API_PUBLIC_URL = Deno.env.get('API_PUBLIC_URL');
 
@@ -35,7 +40,7 @@ Deno.serve(
   pipeline(
     [
       withOAuthProtectedResource({
-        resourceServer: API_PUBLIC_URL && `${API_PUBLIC_URL}/functions/v1/mcp`,
+        resourceServer: MCP_PUBLIC_URL,
         authorizationServer: API_PUBLIC_URL && `${API_PUBLIC_URL}/auth/v1`,
       }),
       // the audience check rejects OAuth ID tokens, which are signed with the same keys

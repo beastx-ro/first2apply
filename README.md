@@ -18,6 +18,7 @@ This project is organized as a monorepo using [Nx](https://nx.dev).
   - `backend`: Supabase configuration, migrations, and edge functions.
   - `desktopProbe`: The Electron desktop application.
   - `webapp`: The main web application (Next.js).
+  - `mcpProxy`: Cloudflare Worker that serves the MCP server from mcp.first2apply.com.
   - `landingPage`: Marketing landing page.
   - `blog`: Project blog.
   - `invoiceDownloader`: Utility for downloading invoices.

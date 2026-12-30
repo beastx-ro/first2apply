@@ -135,4 +135,7 @@ build/
 
 .pnpm-store/
 
+# cloudflare
+.wrangler/
+
 ssl

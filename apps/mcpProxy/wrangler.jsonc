@@ -1,0 +1,8 @@
+{
+  "name": "first2apply-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "mcp.first2apply.com", "custom_domain": true }],
+  "vars": { "MCP_FUNCTION_URL": "https://vnawaforiamopaudfefi.supabase.co/functions/v1/mcp" },
+}
