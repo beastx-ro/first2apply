@@ -1,3 +1,5 @@
+import { GitHubLogoIcon } from '@radix-ui/react-icons';
+
 import Link from 'next/link';
 
 export function Footer() {
@@ -282,6 +284,12 @@ export function Footer() {
 	c4.092-3.408,9.205-5.258,14.649-5.258c12.683,0,23,10.318,23,23C267.748,137.451,266.591,141.549,264.379,145.139z"
                 />
               </svg>
+            </button>
+          </a>
+
+          <a href="https://github.com/beastx-ro/first2apply" aria-label="GitHub">
+            <button className="flex h-10 w-10 items-center justify-center rounded-full bg-[#809966]/80 transition-transform duration-200 hover:-translate-y-1">
+              <GitHubLogoIcon className="h-5 w-5 text-black dark:text-white" />
             </button>
           </a>
         </div>

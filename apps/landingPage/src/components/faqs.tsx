@@ -39,6 +39,20 @@ export function Faqs() {
           </AccordionContent>
         </AccordionItem>
 
+        <AccordionItem value="item-open-source" className="sm:py-2">
+          <AccordionTrigger className="hover:text-primary text-left text-lg font-normal hover:no-underline">
+            Is it safe? Can I see the code?
+          </AccordionTrigger>
+          <AccordionContent forceMount className="text-base font-light">
+            You can check for yourself. First 2 Apply is open source, so anyone can read the code and see how it works
+            on{' '}
+            <a href="https://github.com/beastx-ro/first2apply" className="underline">
+              GitHub
+            </a>
+            .
+          </AccordionContent>
+        </AccordionItem>
+
         <AccordionItem value="item-2" className="sm:py-2">
           <AccordionTrigger className="hover:text-primary text-left text-lg font-normal hover:no-underline">
             Does the app automatically apply to jobs for me?
