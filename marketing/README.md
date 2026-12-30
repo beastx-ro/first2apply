@@ -6,6 +6,7 @@ Working notes. Nothing here is final.
 - [Content loop](./content-loop.md)
 - [Scripts: first three videos](./scripts-01.md)
 - [Drafts](./drafts.md)
+- [SEO and AEO plan](./seo/README.md)
 - Older plans: [SEO plan](../docs/seoPlan.md), [content calendar](../docs/content_calendar.md)
 
 ## Positioning
@@ -71,7 +72,7 @@ Main number: **new paying customers, by source**. For videos, also track emails 
 - **Reddit:** be useful in job search communities, and say you're the founder.
 - **Data report:** "When are jobs really posted?" from anonymized, aggregated f2a data. Check the privacy policy first.
 - **Job hunt pass:** one-time payment for 3 months, because people leave once they're hired.
-- **SEO pages:** "[board] job alerts" pages instead of more generic career advice.
+- **SEO and AEO:** see the [plan](./seo/README.md).
 
 ## Not now
 
