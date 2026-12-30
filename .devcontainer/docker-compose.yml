@@ -20,7 +20,42 @@ services:
     # Keep the container running so VS Code can attach to it.
     command: sleep infinity
 
+  # HTTPS reverse proxy, so the dev servers can be opened from the host on their local domains:
+  #   https://local.first2apply.com (landing page), /blog (blog), https://app.local.first2apply.com
+  # A 502 means that app's dev server is not running.
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      # Keeps the local certificate authority, so it only has to be trusted on the host once.
+      - caddy-data:/data
+
+# Inline because the repo lives in a volume, so its files can't be bind-mounted from the host.
+# Needs Docker Compose 2.23.1 or newer.
+configs:
+  caddyfile:
+    content: |
+      local.first2apply.com {
+        tls internal
+        @blog path /blog /blog/*
+        reverse_proxy @blog workspace:3001
+        reverse_proxy workspace:3000
+      }
+
+      app.local.first2apply.com {
+        tls internal
+        reverse_proxy workspace:3002
+      }
+
 volumes:
+  caddy-data:
+    name: first2apply-caddy-data
   claude-home:
     # Fixed name so the existing volume (and Claude Code sign-in) is reused.
     name: first2apply-claude-home

@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   experimental: {
     esmExternals: 'loose',
   },
-  allowedDevOrigins: ['app.local.first2apply.com', 'dragos.beastx.ro'],
+  allowedDevOrigins: ['local.first2apply.com', 'app.local.first2apply.com', 'dragos.beastx.ro'],
 };
 
 export default nextConfig;
